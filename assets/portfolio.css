@@ -116,8 +116,8 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 .masthead.scrolled::before, .masthead:has(.open)::before { opacity: 1; }
 .brand { width: clamp(109px, 8.6vw, 160px); padding-block: 12px; }
 .navigation, .social { display: flex; align-items: center; gap: clamp(24px, 2.8vw, 56px); }
-.navigation a { position: relative; padding-block: 12px; }
-.navigation a::after {
+.navigation a:not(.header-contact) { position: relative; padding-block: 12px; }
+.navigation a:not(.header-contact)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -147,7 +147,11 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 
 .button:active { transform: scale(.97); }
 .button:disabled { color: var(--midnight); background: var(--pale); cursor: progress; }
-.header-contact { justify-self: end; padding: .92em 1.32em; gap: .85em; }
+.header-contact { padding: .92em 1.32em; gap: .85em; }
+/* Кнопка живёт в навигации; на десктопе она прижата к правому краю шапки. */
+@media (min-width: 761px) {
+  .header-contact { position: absolute; right: 0; top: 50%; translate: 0 -50%; }
+}
 .button .icon, .social .icon, .back .icon, .description .icon { transition: translate .35s var(--ease); }
 
 .hero {
@@ -711,7 +715,6 @@ footer :focus-visible { outline-color: var(--ink); }
   :root { --gutter: clamp(20px, 5.4vw, 36px); }
   .masthead { --offset: 18px; display: flex; gap: 16px; }
   .brand { margin-right: auto; width: clamp(88px, 24vw, 108px); }
-  .header-contact { font-size: .85rem; padding: 12px 16px; }
   .menu {
     display: flex;
     flex-direction: column;
@@ -736,11 +739,18 @@ footer :focus-visible { outline-color: var(--ink); }
     border-bottom: 1px solid var(--line);
   }
   .navigation.open { display: grid; gap: 0; }
-  .navigation a {
+  .navigation a:not(.header-contact) {
     padding: 12px 0;
     font-size: 1.7rem;
     letter-spacing: -.045em;
     border-bottom: 1px solid var(--line);
+  }
+  .navigation a:not(.header-contact):has(+ .header-contact) { border-bottom: 0; }
+  .navigation .header-contact {
+    width: 100%;
+    margin-top: 24px;
+    font-size: 1.1rem;
+    padding: 14px 18px;
   }
   .hero-content {
     height: auto;
@@ -813,7 +823,6 @@ footer :focus-visible { outline-color: var(--ink); }
 
 @media (max-width: 360px) {
   .masthead { gap: 8px; }
-  .header-contact { font-size: .79rem; padding: 12px; }
   .menu { width: 36px; }
 }
 
