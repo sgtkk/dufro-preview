@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Миг — знак коллекции реакций</title><rect width="256" height="256" rx="57.6" fill="#17191D"/><g transform="translate(19.97 19.97) scale(0.844)" fill="#ffffff">
+  <title id="title">Миг</title>
+  <path fill="#ffffff" d="M34 34h76v76H34zM146 34h76v76h-76zM34 146h76v76H34z"/>
+  <path fill="#ffffff" d="M180 137c4 0 7 1 10 4l27 27c6 6 6 13 0 19l-27 27c-6 6-13 6-19 0l-27-27c-6-6-6-13 0-19l27-27c3-3 5-4 9-4z"/>
+</g></svg>

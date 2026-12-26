@@ -126,4 +126,7 @@ form.addEventListener('input', event => {
   notify('');
 });
 
-form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  notify('Отправка пока не подключена. Данные остались в форме.');
+});

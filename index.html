@@ -11,11 +11,11 @@
     <link rel="preload" href="./fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/lenis/lenis.css">
-    <link rel="stylesheet" href="./assets/portfolio.css">
+    <link rel="stylesheet" href="./assets/portfolio.css?v=gallery2">
     <script defer src="./assets/lenis/lenis.min.js"></script>
     <script defer src="./assets/motion.js"></script>
-    <script defer src="./assets/portfolio.js"></script>
-    <script defer src="./assets/showcase.js"></script>
+    <script defer src="./assets/portfolio.js?v=gallery2"></script>
+    <script defer src="./assets/showcase.js?v=gallery2"></script>
     <script type="module" src="./assets/sculpture.js"></script>
   </head>
   <body id="top">
@@ -85,10 +85,11 @@
         <div class="gallery">
           <figure class="project">
             <div class="cover">
-              <iframe title="Noema — интерактивный прототип" loading="lazy" src="./showcase/noema/index.html" width="1280" height="800"></iframe>
+              <iframe inert tabindex="-1" aria-hidden="true" title="Noema — интерактивный прототип" loading="lazy" src="./showcase/noema/index.html" width="1280" height="800"></iframe>
+              <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
-              <a class="open-project" href="./showcase/noema/index.html" aria-label="Развернуть проект Noema">
+              <a class="open-project" aria-haspopup="dialog" href="./showcase/noema/index.html" aria-label="Развернуть проект Noema">
                 <span>Noema</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
@@ -97,10 +98,11 @@
           </figure>
           <figure class="project">
             <div class="cover">
-              <iframe title="Made in R&V — интерактивный прототип" loading="lazy" src="./showcase/made/index.html" width="1280" height="800"></iframe>
+              <iframe inert tabindex="-1" aria-hidden="true" title="Made in R&V — интерактивный прототип" loading="lazy" src="./showcase/made/index.html" width="1280" height="800"></iframe>
+              <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
-              <a class="open-project" href="./showcase/made/index.html" aria-label="Развернуть проект Made in R&V">
+              <a class="open-project" aria-haspopup="dialog" href="./showcase/made/index.html" aria-label="Развернуть проект Made in R&V">
                 <span>Made in R&V</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
@@ -109,11 +111,12 @@
           </figure>
           <figure class="project">
             <div class="cover">
-              <iframe title="stik — интерактивный прототип" loading="lazy" src="./showcase/stik/index.html" width="1280" height="800"></iframe>
+              <iframe inert tabindex="-1" aria-hidden="true" title="Plymo — интерактивный прототип" loading="lazy" src="./showcase/plymo/index.html" width="1280" height="800"></iframe>
+              <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
-              <a class="open-project" href="./showcase/stik/index.html" aria-label="Развернуть проект stik">
-                <span>stik</span>
+              <a class="open-project" aria-haspopup="dialog" href="./showcase/plymo/index.html" aria-label="Развернуть проект Plymo">
+                <span>Plymo</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
               <span class="category">Библиотека стикеров</span>
@@ -121,14 +124,15 @@
           </figure>
           <figure class="project">
             <div class="cover">
-              <iframe title="Шпицмэн — интерактивный прототип" loading="lazy" src="./showcase/shpitz/index.html" width="1280" height="800"></iframe>
+              <iframe inert tabindex="-1" aria-hidden="true" title="Forma — интерактивный прототип" loading="lazy" src="./showcase/forma/index.html" width="1280" height="800"></iframe>
+              <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
-              <a class="open-project" href="./showcase/shpitz/index.html" aria-label="Развернуть проект Шпицмэн">
-                <span>Шпицмэн</span>
+              <a class="open-project" aria-haspopup="dialog" href="./showcase/forma/index.html" aria-label="Развернуть проект Forma">
+                <span>Forma</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
-              <span class="category">Груминг-салон</span>
+              <span class="category">Рабочее пространство с ИИ</span>
             </figcaption>
           </figure>
         </div>
@@ -295,8 +299,8 @@
               </label>
             </details>
             <div class="wide send">
-              <button type="button" disabled class="button">
-                <span>Отправка недоступна в демо</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              <button type="submit" class="button">
+                <span>Отправить заявку</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </button>
               <p class="feedback" role="status"></p>
             </div>
