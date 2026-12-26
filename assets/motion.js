@@ -37,26 +37,31 @@ document.addEventListener('click', event => {
 });
 
 function mountPass(stage) {
+  const section = stage.closest('section');
   const ribbon = stage.querySelector('.lanyard');
+  const strap = ribbon.querySelector('.strap');
+  const clasp = ribbon.querySelector('.clasp');
   const card = stage.querySelector('.pass');
   let visible = false, frame = 0, last = 0, length = 1, previousY = window.scrollY;
-  let angle = 0, angularSpeed = 0, twist = 0, spin = 0, stretch = 0, tension = 0;
-  let drag = null;
+  let x = 0, y = 0, velocityX = 0, velocityY = 0;
+  let drag = null, suppressClick = false;
 
-  const clamp = (v, limit) => Math.min(limit, Math.max(-limit, v));
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
   function paint() {
-    const radius = length + stretch;
-    const dx = radius * Math.sin(angle);
-    const dy = radius * Math.cos(angle) - length;
-    const roll = -.065 - angle * .42 + twist;
-    ribbon.style.transform = 'rotate(' + (-angle) + 'rad) scaleY(' + radius / length + ')';
-    card.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) rotateZ(' + roll + 'rad) rotateY(' + (-angle * .62 - .1) + 'rad)';
-    card.style.setProperty('--shine', (-24 + 120 * (twist + angle)) + '%');
+    const drop = Math.max(length * .35, length + y);
+    const angle = Math.atan2(x, drop);
+    const radius = Math.hypot(x, drop);
+    const roll = -.065 - angle * .27;
+    ribbon.style.transform = 'rotate(' + (-angle) + 'rad)';
+    strap.style.transform = 'scaleY(' + (1 + (radius - length) / (.79 * length)) + ')';
+    clasp.style.transform = 'translateY(' + (radius - length) + 'px)';
+    card.style.transform = 'translate3d(' + x + 'px,' + (drop - length) + 'px,0) rotateZ(' + roll + 'rad) rotateY(' + (-angle * .19 - .10) + 'rad)';
+    card.style.setProperty('--shine', (-24 + 85 * angle) + '%');
   }
 
   function rest() {
-    angle = angularSpeed = twist = spin = stretch = tension = 0;
+    x = y = velocityX = velocityY = 0;
     paint();
   }
 
@@ -70,20 +75,15 @@ function mountPass(stage) {
     if (drag || !visible || motionPreference.matches) return;
     const interval = Math.min((now - last) / 1000, .04);
     last = now;
-    // Small integration steps keep the clasp stable on low refresh rate screens.
     const steps = Math.max(1, Math.ceil(interval * 120));
     const dt = interval / steps;
     for (let i = 0; i < steps; i++) {
-      angularSpeed += (-49 * Math.sin(angle) - 4.4 * angularSpeed) * dt;
-      angle = clamp(angle + angularSpeed * dt, .76);
-      spin += (-96 * twist - 6.4 * spin + 2.8 * angularSpeed) * dt;
-      twist += spin * dt;
-      tension += (-160 * stretch - 14 * tension) * dt;
-      stretch += tension * dt;
+      velocityX += (-49 * x - 5.4 * velocityX) * dt;
+      x += velocityX * dt;
+      velocityY += (-134 * y - 14 * velocityY) * dt;
+      y += velocityY * dt;
     }
-    const energy = Math.abs(angle) + Math.abs(angularSpeed) + Math.abs(twist) + Math.abs(spin)
-      + (Math.abs(stretch) + Math.abs(tension)) / length;
-    if (energy < .001) return rest();
+    if (Math.abs(x) + Math.abs(y) + Math.abs(velocityX) + Math.abs(velocityY) < .15) return rest();
     paint();
     wake();
   }
@@ -92,58 +92,87 @@ function mountPass(stage) {
     length = Math.max(1, ribbon.offsetHeight);
     paint();
   }).observe(stage);
+
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     previousY = window.scrollY;
     if (!visible || motionPreference.matches) return rest();
-    angularSpeed = stage.getBoundingClientRect().top < 0 ? -1.35 : 1.35;
+    velocityX = (stage.getBoundingClientRect().top < 0 ? -1.35 : 1.35) * length;
     wake();
   }).observe(stage);
 
-  motionPreference.addEventListener('change', rest);
-  window.addEventListener('scroll', () => {
-    if (!visible || drag || motionPreference.matches) return;
-    const delta = clamp(window.scrollY - previousY, 95);
-    previousY = window.scrollY;
-    angularSpeed = clamp(angularSpeed + delta * .006, 3.2);
-    tension = clamp(tension + delta * .75, length * 1.8);
-    wake();
-  }, {passive:true});
-
-  card.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary) return;
-    card.setPointerCapture(event.pointerId);
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle, stretch, time: event.timeStamp };
-    angularSpeed = tension = spin = 0;
-  });
-  card.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    const dx = event.clientX - drag.x;
-    const dy = event.clientY - drag.y;
-    const next = clamp(drag.angle + dx / length, .7);
-    const nextStretch = clamp(drag.stretch + dy * .4, length * .18);
-    const dt = Math.max(.008, (event.timeStamp - drag.time) / 1000);
-    angularSpeed = clamp((next - angle) / dt, 3.2);
-    tension = clamp((nextStretch - stretch) / dt, 240);
-    drag.time = event.timeStamp;
-    angle = next;
-    stretch = nextStretch;
-    twist = angle * .12;
-    paint();
-  });
-
-  function release(event) {
-    if (drag?.id !== event.pointerId) return;
-    if (event.timeStamp - drag.time > 90) angularSpeed = tension = 0;
+  function release(keepVelocity) {
+    if (!drag) return;
+    const id = drag.id;
     drag = null;
-    previousY = window.scrollY;
+    card.classList.remove('held');
+    if (card.hasPointerCapture(id)) card.releasePointerCapture(id);
+    if (!keepVelocity) velocityX = velocityY = 0;
     if (motionPreference.matches || !visible) rest();
     else wake();
   }
-  card.addEventListener('lostpointercapture', release);
+
+  window.addEventListener('blur', () => release(false));
+  window.addEventListener('resize', () => release(false), {passive: true});
+  motionPreference.addEventListener('change', () => {
+    release(false);
+    rest();
+  });
+
+  window.addEventListener('scroll', () => {
+    const currentY = window.scrollY;
+    const delta = clamp(currentY - previousY, -95, 95);
+    previousY = currentY;
+    if (drag) {
+      // A scroll ends the drag so the card never travels into another section.
+      if (Math.abs(currentY - drag.scrollY) > 5) release(false);
+      return;
+    }
+    if (!visible || motionPreference.matches) return;
+    velocityX = clamp(velocityX + delta * length * .006, -3.2 * length, 3.2 * length);
+    velocityY = clamp(velocityY + delta * .75, -1.8 * length, 1.8 * length);
+    wake();
+  }, {passive: true});
+
+  card.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    const bounds = section.getBoundingClientRect();
+    card.setPointerCapture(event.pointerId);
+    suppressClick = false;
+    drag = {
+      id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      x, y, scrollY: window.scrollY, time: event.timeStamp,
+      minY: Math.min(event.clientY, Math.max(bounds.top, topBar.getBoundingClientRect().bottom)),
+      maxY: Math.max(event.clientY, Math.min(bounds.bottom, window.innerHeight)),
+    };
+    velocityX = velocityY = 0;
+  });
+
+  card.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const nextX = drag.x + clamp(event.clientX, 0, document.documentElement.clientWidth) - drag.startX;
+    const shiftY = clamp(event.clientY, drag.minY, drag.maxY) - drag.startY;
+    const nextY = clamp(drag.y + shiftY * .42, -length * .5, length * .65);
+    const dt = Math.max(.008, (event.timeStamp - drag.time) / 1000);
+    velocityX = clamp((nextX - x) / dt, -800, 800);
+    velocityY = clamp((nextY - y) / dt, -240, 240);
+    drag.time = event.timeStamp;
+    x = nextX;
+    y = nextY;
+    if (Math.hypot(event.clientX - drag.startX, shiftY) > 4) {
+      suppressClick = true;
+      card.classList.add('held');
+    }
+    paint();
+  });
+
+  card.addEventListener('lostpointercapture', event => {
+    if (drag?.id === event.pointerId) release(event.timeStamp - drag.time < 90);
+  });
+  card.addEventListener('pointercancel', () => release(false));
   card.addEventListener('click', event => {
-    if (motionPreference.matches || (event.detail && Math.abs(angle) > .09)) return;
-    angularSpeed = angle > 0 ? -3.1 : 3.1;
+    if (motionPreference.matches || (event.detail && suppressClick)) return;
+    velocityX = (x > 0 ? -3.1 : 3.1) * length;
     wake();
   });
 }

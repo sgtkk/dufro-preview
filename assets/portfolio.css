@@ -92,7 +92,6 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
   position: fixed;
   inset: 0 0 auto;
   padding-block: var(--offset);
-  transition: padding .35s var(--ease);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -100,13 +99,14 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
   z-index: 5;
 }
 
-.masthead.scrolled { padding-block: 12px; }
 .masthead::before {
   content: "";
   z-index: -1;
   position: absolute;
-  inset: 0 calc(50% - 50vw);
-  background: rgb(8 7 9 / 85%);
+  inset: calc(var(--offset) - 7px) -14px;
+  border: 1px solid #ffffff24;
+  border-radius: 22px;
+  background: rgb(15 12 19 / 73%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   opacity: 0;
@@ -326,6 +326,7 @@ figcaption span { font-size: clamp(.95rem, 1.12vw, 1.25rem); color: var(--muted)
   container-type: inline-size;
   perspective: 1300px;
   isolation: isolate;
+  z-index: 1;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -336,13 +337,16 @@ figcaption span { font-size: clamp(.95rem, 1.12vw, 1.25rem); color: var(--muted)
   width: 16%;
   height: 34%;
   transform-origin: 50% 0;
-  mask-image: linear-gradient(transparent, black 24%);
+  pointer-events: none;
 }
+.clasp { position: absolute; inset: 0; }
 .strap {
   position: absolute;
   left: 10%;
   width: 80%;
   height: 79%;
+  transform-origin: center top;
+  mask-image: linear-gradient(transparent, black 32px);
   background:
     linear-gradient(90deg, #1d102878, transparent 12%, #f6d7ff32 65%, #30123557),
     repeating-linear-gradient(3deg, #f8dfff30 0 1px, transparent 1px 3px),
@@ -403,6 +407,12 @@ figcaption span { font-size: clamp(.95rem, 1.12vw, 1.25rem); color: var(--muted)
   box-shadow: inset 0 1px 2px #ffffff96, inset 0 -1px 1px #fff9,
               inset 0 0 0 1px #e6deff45, 0 3px 0 #544257, 0 25px 52px #0008;
 }
+.pass.held .laminate {
+  background: linear-gradient(150deg, rgb(29 24 36 / 40%), rgb(204 106 242 / 42%));
+  -webkit-backdrop-filter: blur(9px) saturate(1.25);
+  backdrop-filter: blur(9px) saturate(1.25);
+}
+.pass.held .pass-print { color: var(--white); }
 .laminate::after {
   content: "";
   position: absolute;
@@ -427,15 +437,6 @@ figcaption span { font-size: clamp(.95rem, 1.12vw, 1.25rem); color: var(--muted)
   line-height: 1.06;
   letter-spacing: -.047em;
   color: var(--ink);
-}
-.barcode {
-  position: absolute;
-  right: 8%;
-  bottom: 10%;
-  width: 26%;
-  height: 13%;
-  background: repeating-linear-gradient(90deg, #180820 0 .4cqw, transparent .4cqw .92cqw, #180820 .92cqw 1.7cqw,
-    transparent 1.7cqw 2cqw, #180820 2cqw 2.3cqw, transparent 2.3cqw 3cqw, #180820 3cqw 4cqw, transparent 4cqw 4.8cqw);
 }
 
 .service-list { margin-top: clamp(40px, 5.3vw, 96px); }
