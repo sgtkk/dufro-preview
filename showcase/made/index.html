@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101011">
+  <meta name="description" content="Мастерская Made in R&V в Коммунарке. Перетяжка мягкой мебели и салонов авто, ремонт обуви, одежды и сумок. Москва, проспект Куприна, 18к1. Оценка по фото в Telegram.">
+  <title>Made in R&V | Перетяжка мебели и салонов авто в Коммунарке</title>
+  <link rel="icon" type="image/webp" href="assets/emblem.webp">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Made in R&V, в начало">
+        <img src="assets/emblem.webp" width="58" height="58" alt="">
+        <span>Made in R<span class="accent">&amp;</span>V</span>
+      </a>
+      <nav aria-label="Главное меню" id="menu">
+        <a href="#works">Работы</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#studio">О мастерской</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="quick-contact">
+        <div class="phone">
+          <a href="tel:+79265735647" aria-label="Позвонить +7 926 573-56-47">
+            <span>+7 (926) 573-56-47</span>
+          </a>
+          <span>Вт–Вс, 10:00–20:00</span>
+        </div>
+        <a class="round header-chat" href="https://t.me/madeinRV1" target="_blank" rel="noopener" aria-label="Написать мастеру в Telegram">
+          <img src="assets/icons/telegram-logo-fill.svg" class="icon" alt="" width="22" height="22">
+        </a>
+        <a class="round header-chat" href="https://wa.me/79254477165" target="_blank" rel="noopener" aria-label="Написать мастеру в WhatsApp">
+          <img src="assets/icons/whatsapp-logo-fill.svg" class="icon" alt="" width="22" height="22">
+        </a>
+        <button type="button" class="round menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
+          <img src="assets/icons/list.svg" class="icon" alt="" width="23" height="23">
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="cover" aria-hidden="true">
+        <picture class="current">
+          <source media="(max-width: 700px)" srcset="assets/chair-small.webp">
+          <img src="assets/chair.webp" fetchpriority="high" alt="">
+        </picture>
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/cabin-small.webp">
+          <img src="assets/cabin.webp" fetchpriority="low" alt="">
+        </picture>
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/stitch-small.webp">
+          <img src="assets/stitch.webp" fetchpriority="low" alt="">
+        </picture>
+      </div>
+      <div class="wrap opening">
+        <div class="intro">
+          <a target="_blank" rel="noopener" class="location" href="#contacts">
+            <img src="assets/icons/map-pin.svg" width="20" height="20" class="icon orange" alt="">Москва, Коммунарка
+          </a>
+          <h1 id="hero-title">Перетяжка мебели<br>и салонов авто</h1>
+          <p>Заменим обивку дивана, кресла или автосидений. Подберём материал и&nbsp;цвет под ваш интерьер.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://t.me/madeinRV1?text=Здравствуйте!%20Хочу%20узнать%20стоимость%20работы%20по%20фото." target="_blank" rel="noopener" aria-label="Отправить фото на оценку в Telegram">
+              <img src="assets/icons/camera.svg" width="24" height="24" alt="">
+              Отправить фото на оценку
+            </a>
+            <a class="btn outline" href="#works">Наши работы<img src="assets/icons/arrow-down.svg" class="icon" width="20" height="20" alt=""></a>
+          </div>
+        </div>
+        <div class="hero-controls" role="group" aria-label="Слайды обложки" hidden>
+          <div class="progress" aria-hidden="true">
+            <span id="slide-number">01</span>
+            <span class="track"></span>
+            <span>03</span>
+          </div>
+          <span id="slide-title" aria-live="polite" class="visually-hidden">Кожаное кресло</span>
+          <button class="round" type="button" data-move="-1" aria-label="Предыдущий слайд"><img src="assets/icons/arrow-left.svg" class="icon" width="23" height="23" alt=""></button>
+          <button class="round" type="button" data-move="1" aria-label="Следующий слайд"><img src="assets/icons/arrow-right.svg" class="icon" width="23" height="23" alt=""></button>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="wrap fact-row">
+          <a href="#studio">
+            <img src="assets/icons/medal.svg" class="icon orange" width="40" height="40" alt="">
+            <span><strong>30 лет</strong>опыта у мастера</span>
+          </a>
+          <a href="#reviews">
+            <img src="assets/icons/star.svg" class="icon orange" width="40" height="40" alt="">
+            <span><strong>5,0</strong>на Яндекс Картах</span>
+          </a>
+          <a href="#services" data-service="furniture">
+            <img src="assets/icons/armchair.svg" class="icon orange" width="40" height="40" alt="">
+            <span><strong>от 2 500 ₽</strong>перетяжка мебели</span>
+          </a>
+          <a href="#services" data-service="auto">
+            <img src="assets/icons/steering-wheel.svg" class="icon orange" width="40" height="40" alt="">
+            <span><strong>от 6 000 ₽</strong>перетяжка салона</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block portfolio" id="works" aria-labelledby="portfolio-heading">
+      <div class="section-head">
+        <h2 id="portfolio-heading">Наши работы</h2>
+        <div role="group" class="filters" hidden aria-label="Направления работ">
+          <button type="button" data-filter="furniture" aria-pressed="true">Мебель</button>
+          <button type="button" data-filter="auto" aria-pressed="false">Салоны авто</button>
+          <button type="button" data-filter="repair" aria-pressed="false">Обувь</button>
+        </div>
+      </div>
+      <div class="projects" aria-label="Примеры работ" role="region">
+        <article class="project" data-group="furniture">
+          <div class="pair">
+            <a class="zoom" href="assets/work/sofa-before.webp" aria-label="Увеличить фото. Светлый угловой диван до перетяжки">
+              <img loading="lazy" class="sample" src="assets/work/sofa-before.webp" alt="Светлый угловой диван до перетяжки">
+              <span>До</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+            <a class="zoom" href="assets/work/sofa-after.webp" aria-label="Увеличить фото. Серый угловой диван с новой обивкой">
+              <img loading="lazy" class="sample" src="assets/work/sofa-after.webp" alt="Серый угловой диван с новой обивкой">
+              <span>После</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+          </div>
+          <div class="project-copy">
+            <div><h3>Угловой диван</h3><p>Сменили светлую обивку на серую ткань с ромбовидной стёжкой.</p></div>
+            <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20похожая%20работа%20(Угловой%20диван).%20Можно%20оценить%20по%20фото?" target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="21" height="21" alt=""></a>
+          </div>
+        </article>
+        <article class="project" data-group="furniture">
+          <div class="pair">
+            <a class="zoom" href="assets/work/gaming-before.webp" aria-label="Увеличить фото. Кресло с потёртостями на боковых вставках">
+              <img loading="lazy" class="sample" src="assets/work/gaming-before.webp" alt="Кресло с потёртостями на боковых вставках">
+              <span>До</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+            <a class="zoom" href="assets/work/gaming-after.webp" aria-label="Увеличить фото. Обновлённое чёрное кресло с ромбовидной строчкой">
+              <img loading="lazy" class="sample" src="assets/work/gaming-after.webp" alt="Обновлённое чёрное кресло с ромбовидной строчкой">
+              <span>После</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+          </div>
+          <div class="project-copy">
+            <div><h3>Игровое кресло</h3><p>Заменили потрескавшуюся обивку сиденья и спинки. Сохранили рисунок строчки.</p></div>
+            <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20похожая%20работа%20(Игровое%20кресло).%20Можно%20оценить%20по%20фото?" target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="21" height="21" alt=""></a>
+          </div>
+        </article>
+        <article class="project" data-group="furniture">
+          <div class="pair">
+            <a class="zoom" href="assets/work/stools-before.webp" aria-label="Увеличить фото. Два табурета с повреждёнными сиденьями">
+              <img loading="lazy" class="sample" src="assets/work/stools-before.webp" alt="Два табурета с повреждёнными сиденьями">
+              <span>До</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+            <a class="zoom" href="assets/work/stools-after.webp" aria-label="Увеличить фото. Два табурета со светлыми сиденьями">
+              <img loading="lazy" class="sample" src="assets/work/stools-after.webp" alt="Два табурета со светлыми сиденьями">
+              <span>После</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+          </div>
+          <div class="project-copy">
+            <div><h3>Кухонные табуреты</h3><p>Вместо порванной синей обивки выбрали светлую ткань.</p></div>
+            <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20похожая%20работа%20(Кухонные%20табуреты).%20Можно%20оценить%20по%20фото?" target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="21" height="21" alt=""></a>
+          </div>
+        </article>
+        <article class="project" data-group="auto">
+          <div class="pair">
+            <a class="zoom" href="assets/work/seats.webp" aria-label="Увеличить фото. Красные вставки с ромбовидной строчкой на сиденьях">
+              <img loading="lazy" class="sample" src="assets/work/seats.webp" alt="Красные вставки с ромбовидной строчкой на сиденьях">
+              <span>Сиденья</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+            <a class="zoom" href="assets/work/interior.webp" aria-label="Увеличить фото. Вид на водительское место и руль">
+              <img loading="lazy" class="sample" src="assets/work/interior.webp" alt="Вид на водительское место и руль">
+              <span>Салон</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+          </div>
+          <div class="project-copy">
+            <div><h3>Сиденья и отделка салона</h3><p>Прошили сиденья ромбами. Для руля и торпедо подобрали кожу двух цветов.</p></div>
+            <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20похожая%20работа%20(Сиденья%20автомобиля).%20Можно%20оценить%20по%20фото?" target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="21" height="21" alt=""></a>
+          </div>
+        </article>
+        <article class="project" data-group="auto">
+          <div class="pair">
+            <a class="zoom" href="assets/work/wheel.webp" aria-label="Увеличить фото. Руль Toyota после перетяжки">
+              <img loading="lazy" class="sample" src="assets/work/wheel.webp" alt="Руль Toyota после перетяжки">
+              <span>Общий вид</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+            <a class="zoom" href="assets/work/wheel-detail.webp" aria-label="Увеличить фото. Перфорация на ободе и шов на руле Toyota">
+              <img loading="lazy" class="sample" src="assets/work/wheel-detail.webp" alt="Перфорация на ободе и шов на руле Toyota">
+              <span>Детали</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+          </div>
+          <div class="project-copy">
+            <div><h3>Руль Toyota</h3><p>Обтянули руль кожей. На боковых частях обода использовали перфорацию.</p></div>
+            <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20похожая%20работа%20(Руль%20Toyota).%20Можно%20оценить%20по%20фото?" target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="21" height="21" alt=""></a>
+          </div>
+        </article>
+        <article class="project" data-group="auto">
+          <div class="pair">
+            <a class="zoom" href="assets/work/trim.webp" aria-label="Увеличить фото. Накладки и ручки с контрастной строчкой">
+              <img loading="lazy" class="sample" src="assets/work/trim.webp" alt="Накладки и ручки с контрастной строчкой">
+              <span>Комплект</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+            <a class="zoom" href="assets/work/handle.webp" aria-label="Увеличить фото. Белая строчка на внутренней ручке двери">
+              <img loading="lazy" class="sample" src="assets/work/handle.webp" alt="Белая строчка на внутренней ручке двери">
+              <span>Строчка</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+          </div>
+          <div class="project-copy">
+            <div><h3>Детали салона</h3><p>Подобрали кожу в тон салону. Обтянули накладки торпедо, коробки передач и дверные ручки.</p></div>
+            <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20похожая%20работа%20(Детали%20салона).%20Можно%20оценить%20по%20фото?" target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="21" height="21" alt=""></a>
+          </div>
+        </article>
+        <article class="project" data-group="repair">
+          <div class="pair">
+            <a class="zoom" href="assets/work/shoes-before.webp" aria-label="Увеличить фото. Тёмные ботинки со следами реагентов">
+              <img loading="lazy" class="sample" src="assets/work/shoes-before.webp" alt="Тёмные ботинки со следами реагентов">
+              <span>До</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+            <a class="zoom" href="assets/work/shoes-after.webp" aria-label="Увеличить фото. Ботинки после восстановления цвета">
+              <img loading="lazy" class="sample" src="assets/work/shoes-after.webp" alt="Ботинки после восстановления цвета">
+              <span>После</span>
+              <img src="assets/icons/arrows-out.svg" class="icon" width="22" height="22" alt="">
+            </a>
+          </div>
+          <div class="project-copy">
+            <div><h3>Восстановление обуви</h3><p>Убрали следы реагентов и вернули обуви ровный цвет.</p></div>
+            <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20похожая%20работа%20(Восстановление%20обуви).%20Можно%20оценить%20по%20фото?" target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="21" height="21" alt=""></a>
+          </div>
+        </article>
+      </div>
+      <div class="case-controls" hidden>
+        <button class="round" type="button" data-step="-1" aria-label="Предыдущая работа"><img src="assets/icons/arrow-left.svg" class="icon" width="22" height="22" alt=""></button>
+        <span id="case-count" aria-live="polite"></span>
+        <button class="round" type="button" data-step="1" aria-label="Следующая работа"><img src="assets/icons/arrow-right.svg" class="icon" width="22" height="22" alt=""></button>
+      </div>
+    </section>
+
+
+    <section class="band" id="services" aria-labelledby="price-heading">
+      <div class="wrap block split">
+        <div class="section-intro">
+          <h2 id="price-heading">Услуги и цены</h2>
+          <p>Стоимость зависит от материала, размера изделия и объёма работы. Пришлите фото, чтобы узнать примерную цену.</p>
+          <a class="text-link" href="https://yandex.ru/maps/org/made_in_r_v/4613787666/prices/" target="_blank" rel="noopener">Весь прайс на Яндекс Картах<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+        </div>
+        <div class="prices">
+        <details id="furniture" name="price" open>
+          <summary><span>Мягкая мебель</span><span>от 2 500 ₽</span><img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <div class="price-info">
+            <p>Перетянем диван, кресло, стулья, пуф или изголовье кровати. Подберём ткань или кожу под интерьер.</p>
+            <div class="inline-actions">
+              <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20стоимость%20перетяжки%20мебели." target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+              <a href="#works" data-examples="furniture">Примеры работ</a>
+            </div>
+          </div>
+        </details>
+        <details id="auto" name="price">
+          <summary><span>Салон автомобиля</span><span>от 6 000 ₽</span><img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <div class="price-info">
+            <p>Перешьём сиденья, подголовники и руль. Обтянем кожей дверные ручки, подлокотник и накладки на торпедо.</p>
+            <div class="inline-actions">
+              <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20стоимость%20перетяжки%20салона%20авто." target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+              <a href="#works" data-examples="auto">Примеры работ</a>
+            </div>
+          </div>
+        </details>
+        <details id="shoes" name="price">
+          <summary><span>Обувь и сумки</span><span>от 300 ₽</span><img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <div class="price-info">
+            <p>Заменим бегунок на обуви от 300 ₽, поставим набойки от 500 ₽. Ремонт сумки от 700 ₽.</p>
+            <div class="inline-actions">
+              <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20стоимость%20ремонта%20обуви%20или%20сумки." target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+              <a href="#works" data-examples="repair">Примеры работ</a>
+            </div>
+          </div>
+        </details>
+        <details id="tailor" name="price">
+          <summary><span>Ремонт одежды</span><span>от 150 ₽</span><img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <div class="price-info">
+            <p>Поставим кнопку от 150 ₽, укоротим джинсы или брюки от 700 ₽, заменим молнию на куртке от 1 500 ₽.</p>
+            <div class="inline-actions">
+              <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20стоимость%20ремонта%20одежды." target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+              <a class="zoom-link" href="assets/work/jeans.webp" data-description="Пуговица на джинсах после переноса">Смотреть фото</a>
+            </div>
+          </div>
+        </details>
+        <details id="keys" name="price">
+          <summary><span>Изготовление ключей</span><span>от 200 ₽</span><img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <div class="price-info">
+            <p>Сделаем дубликат по оригиналу. Цена зависит от заготовки и типа ключа.</p>
+            <div class="inline-actions">
+              <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20стоимость%20дубликата%20ключа." target="_blank" rel="noopener">Уточнить цену<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+              <a class="zoom-link" href="assets/work/keys.webp" data-description="Станок для изготовления ключей в мастерской">Смотреть фото</a>
+            </div>
+          </div>
+        </details>
+        <details id="tools" name="price">
+          <summary><span>Заточка</span><span>от 150 ₽</span><img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <div class="price-info">
+            <p>Заточим ножи от 150 ₽, ножницы от 200 ₽ и коньки от 500 ₽.</p>
+            <div class="inline-actions">
+              <a class="text-link" href="https://t.me/madeinRV1?text=Здравствуйте!%20Интересует%20стоимость%20заточки." target="_blank" rel="noopener">Оценить по фото<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+            </div>
+          </div>
+        </details>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="wrap block studio" id="studio" aria-labelledby="studio-heading">
+      <img class="studio-image" src="assets/work/atelier.webp" alt="За швейной машиной в мастерской" loading="lazy" width="600" height="800">
+      <div class="section-intro">
+        <h2 id="studio-heading">Мастерская<br>Made in R&amp;V</h2>
+          <p>Вардан работает с кожей и тканью уже 30 лет. За это время он шил салоны для «Волг», реставрировал музейные экспонаты и даже сшил на заказ чехол для барабанных палочек.</p>
+        <p>В его мастерской в Коммунарке можно перетянуть любимое кресло, обновить салон машины или принести в ремонт пару обуви.</p>
+        <a class="text-link" href="https://t.me/madeinRV" target="_blank" rel="noopener">Дневник мастерской в Telegram<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+      </div>
+    </section>
+
+    <section class="wrap reviews" id="reviews" aria-labelledby="reviews-heading">
+      <div class="section-head">
+        <h2 id="reviews-heading">Отзывы клиентов</h2>
+        <a class="text-link" href="https://yandex.ru/maps/org/made_in_r_v/4613787666/reviews/" target="_blank" rel="noopener">Все 42 отзыва на Яндекс Картах<img class="icon orange" src="assets/icons/arrow-up-right.svg" width="20" height="20" alt=""></a>
+      </div>
+      <div class="quotes">
+        <figure>
+          <blockquote>«Швы идеально ровные, обивка натянута туго, без складок и провисаний»</blockquote>
+          <figcaption>Григор Закоян<span>Перетяжка дивана</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote>«Обшивали сиденье машины, сделано качественно, быстро. Мастер своего дела»</blockquote>
+          <figcaption>Александр Волынко<span>Автосиденье</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote>«Помог с пятнами на кожаной сумке»</blockquote>
+          <figcaption>Лев В.<span>Кожаная сумка</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="estimate" aria-labelledby="estimate-heading">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/stitch-small.webp">
+        <img src="assets/stitch.webp" loading="lazy" alt="">
+      </picture>
+      <div class="wrap block section-intro">
+        <h2 id="estimate-heading">Сколько стоит<br>ремонт?</h2>
+        <p>Пришлите два снимка. Покажите вещь целиком и отдельно место повреждения. Для мебели укажите размеры, для автомобиля напишите марку и модель.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://t.me/madeinRV1?text=Здравствуйте!%20Хочу%20узнать%20стоимость%20ремонта%20по%20фото." target="_blank" rel="noopener">
+            <img src="assets/icons/telegram-logo-fill.svg" width="23" height="23" alt="">Отправить в Telegram
+          </a>
+          <a class="btn outline" href="https://wa.me/79254477165?text=Здравствуйте!%20Хочу%20узнать%20стоимость%20ремонта%20по%20фото." target="_blank" rel="noopener">
+            <img src="assets/icons/whatsapp-logo-fill.svg" class="icon" width="22" height="22" alt="">WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block split" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Частые вопросы</h2>
+      <div class="questions">
+        <details>
+          <summary>Можно перетянуть только часть салона?<img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <p>Да, можно отдельно перетянуть руль, подголовник, сиденье или подлокотник. Пришлите фото детали и соседней обивки, чтобы мастер мог подобрать материал.</p>
+        </details>
+        <details>
+          <summary>Как выбрать цвет обивки?<img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <p>Если хотите сохранить цвет, сфотографируйте обивку при дневном свете без вспышки. Для смены цвета покажите мастеру фото интерьера или пример подходящего оттенка.</p>
+        </details>
+        <details>
+          <summary>Сколько времени займёт работа?<img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <p>Срок зависит от состояния вещи и выбранного материала. Уточните его у мастера при оценке по фото.</p>
+        </details>
+        <details>
+          <summary>Как можно оплатить заказ?<img class="icon" src="assets/icons/plus.svg" width="23" height="23" alt=""></summary>
+          <p>В мастерской принимают наличные, банковские карты и оплату через СБП.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="band" id="contacts" aria-labelledby="contacts-heading">
+      <div class="wrap block contacts">
+        <div class="contact-info">
+          <h2 id="contacts-heading">Контакты</h2>
+          <a class="contact-phone" href="tel:+79265735647">+7 (926) 573-56-47</a>
+          <div class="address">
+            <img src="assets/icons/map-pin.svg" class="icon orange" width="24" height="24" alt="">
+            <p>Москва, Коммунарка, проспект Куприна, 18к1
+              <span>1-й этаж, вывеска «Дом быта». От метро «Потапово» 710 м пешком.</span>
+            </p>
+          </div>
+          <div class="address">
+            <img src="assets/icons/clock.svg" class="icon orange" width="24" height="24" alt="">
+            <p>Со вторника по воскресенье с 10:00 до 20:00<span>В понедельник выходной</span></p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://yandex.ru/maps/?rtext=~55.546968,37.489285&amp;rtt=auto" target="_blank" rel="noopener">
+              <img src="assets/icons/navigation-arrow.svg" width="22" height="22" alt="">Проложить маршрут
+            </a>
+            <a class="btn outline" href="https://t.me/madeinRV1" target="_blank" rel="noopener"><img src="assets/icons/telegram-logo-fill.svg" class="icon" width="21" height="21" alt="">Telegram</a>
+          </div>
+        </div>
+        <a class="entrance" href="https://yandex.ru/maps/org/made_in_r_v/4613787666/" target="_blank" rel="noopener" aria-label="Открыть мастерскую на Яндекс Картах">
+          <img loading="lazy" src="assets/work/entrance.webp" alt="Вход в мастерскую с вывеской «Дом быта»">
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="#top" class="brand">
+      <img src="assets/emblem.webp" width="52" height="52" alt="">
+      <span>Made in R<span class="accent">&amp;</span>V</span>
+    </a>
+    <a href="#faq">Частые вопросы</a>
+    <a href="#services">Услуги и цены</a>
+    <a class="round" href="#top" aria-label="Наверх"><img class="icon" src="assets/icons/arrow-down.svg" width="22" height="22" alt=""></a>
+  </footer>
+  <dialog class="viewer" aria-label="Просмотр фотографий">
+    <button type="button" class="round close" autofocus aria-label="Закрыть фото"><img class="icon" src="assets/icons/x.svg" width="23" height="23" alt=""></button>
+    <img class="enlarged" src="assets/work/sofa-before.webp" loading="lazy" alt="">
+    <div class="viewer-tools">
+      <button type="button" class="round" data-photo="-1" aria-label="Предыдущее фото"><img src="assets/icons/arrow-left.svg" class="icon" width="22" height="22" alt=""></button>
+      <span aria-live="polite"></span>
+      <button type="button" class="round" data-photo="1" aria-label="Следующее фото"><img src="assets/icons/arrow-right.svg" class="icon" width="22" height="22" alt=""></button>
+    </div>
+  </dialog>
+</body>
+</html>
+

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "ghost",
+    "sourceFrames": 73,
+    "gifFrames": 37,
+    "width": 256,
+    "height": 256,
+    "bytes": 424539
+  },
+  {
+    "name": "cat-with-tears-of-joy",
+    "sourceFrames": 49,
+    "gifFrames": 25,
+    "width": 256,
+    "height": 256,
+    "bytes": 315397
+  },
+  {
+    "name": "alien-monster",
+    "sourceFrames": 63,
+    "gifFrames": 32,
+    "width": 256,
+    "height": 256,
+    "bytes": 337838
+  },
+  {
+    "name": "frog",
+    "sourceFrames": 72,
+    "gifFrames": 36,
+    "width": 256,
+    "height": 256,
+    "bytes": 443445
+  },
+  {
+    "name": "fire",
+    "sourceFrames": 48,
+    "gifFrames": 24,
+    "width": 256,
+    "height": 256,
+    "bytes": 288513
+  },
+  {
+    "name": "smiling-face-with-hearts",
+    "sourceFrames": 72,
+    "gifFrames": 36,
+    "width": 256,
+    "height": 256,
+    "bytes": 530243
+  }
+]

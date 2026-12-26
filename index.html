@@ -15,6 +15,7 @@
     <script defer src="./assets/lenis/lenis.min.js"></script>
     <script defer src="./assets/motion.js"></script>
     <script defer src="./assets/portfolio.js"></script>
+    <script defer src="./assets/showcase.js"></script>
     <script type="module" src="./assets/sculpture.js"></script>
   </head>
   <body id="top">
@@ -82,19 +83,64 @@
       <section id="work" class="work wrap section" aria-labelledby="work-heading">
         <h2 id="work-heading">Избранные работы</h2>
         <div class="gallery">
-          <figure>
-            <div class="cover silver" aria-hidden="true">
-              <img src="./assets/dufro-front.webp" width="1254" height="1254" alt="" loading="lazy">
+          <figure class="project">
+            <div class="cover">
+              <iframe title="Noema — интерактивный прототип" loading="lazy" src="./showcase/noema/index.html" width="1280" height="800"></iframe>
             </div>
-            <figcaption>Проект 01 <span>Скоро</span></figcaption>
+            <figcaption>
+              <a class="open-project" href="./showcase/noema/index.html" aria-label="Развернуть проект Noema">
+                <span>Noema</span>
+                <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              </a>
+              <span class="category">Лаборатория робототехники</span>
+            </figcaption>
           </figure>
-          <figure>
-            <div class="cover orchid" aria-hidden="true">
-              <img src="./assets/dufro-crystal.webp" width="1254" height="1254" alt="" loading="lazy">
+          <figure class="project">
+            <div class="cover">
+              <iframe title="Made in R&V — интерактивный прототип" loading="lazy" src="./showcase/made/index.html" width="1280" height="800"></iframe>
             </div>
-            <figcaption>Проект 02 <span>Скоро</span></figcaption>
+            <figcaption>
+              <a class="open-project" href="./showcase/made/index.html" aria-label="Развернуть проект Made in R&V">
+                <span>Made in R&V</span>
+                <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              </a>
+              <span class="category">Мастерская мебели</span>
+            </figcaption>
+          </figure>
+          <figure class="project">
+            <div class="cover">
+              <iframe title="stik — интерактивный прототип" loading="lazy" src="./showcase/stik/index.html" width="1280" height="800"></iframe>
+            </div>
+            <figcaption>
+              <a class="open-project" href="./showcase/stik/index.html" aria-label="Развернуть проект stik">
+                <span>stik</span>
+                <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              </a>
+              <span class="category">Библиотека стикеров</span>
+            </figcaption>
+          </figure>
+          <figure class="project">
+            <div class="cover">
+              <iframe title="Шпицмэн — интерактивный прототип" loading="lazy" src="./showcase/shpitz/index.html" width="1280" height="800"></iframe>
+            </div>
+            <figcaption>
+              <a class="open-project" href="./showcase/shpitz/index.html" aria-label="Развернуть проект Шпицмэн">
+                <span>Шпицмэн</span>
+                <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              </a>
+              <span class="category">Груминг-салон</span>
+            </figcaption>
           </figure>
         </div>
+        <dialog class="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
+          <div class="viewer-bar">
+            <strong id="viewer-title"></strong>
+            <a class="standalone" target="_blank" rel="noopener">В новой вкладке<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <button type="button" class="close-project" aria-label="Закрыть проект" autofocus>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
+            </button>
+          </div>
+        </dialog>
       </section>
 
       <section id="about" class="about wrap section" aria-labelledby="about-heading">
@@ -280,4 +326,3 @@
     </footer>
   </body>
 </html>
-

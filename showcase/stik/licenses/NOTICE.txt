@@ -1,0 +1,9 @@
+stik demonstration artwork:
+Microsoft Fluent Emoji — https://github.com/microsoft/fluentui-emoji — MIT
+Microsoft Fluent Emoji Animated — https://github.com/microsoft/fluentui-emoji-animated — MIT
+GIF derivatives generated locally; original rights and MIT notices retained.
+Manrope — https://github.com/sharanda/manrope — SIL Open Font License 1.1
+Lucide — https://lucide.dev — ISC
+Three.js — https://threejs.org — MIT
+React — https://react.dev — MIT
+Full applicable license files accompany this notice.
