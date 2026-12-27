@@ -32,17 +32,50 @@ header.addEventListener('focusout', event => {
 
 window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 
-// Each outline rotates around the point where the two pieces meet.
-const study = document.querySelector('.study');
-const outline = study.querySelector('use');
-const layers = 20;
-for (let index = 1; index <= layers; index++) {
-  const layer = outline.cloneNode();
-  const ratio = index / layers;
-  layer.style.setProperty('--angle', ratio * 18 + 'deg');
-  layer.style.opacity = 1 - ratio * .75;
-  study.append(layer);
+// Interpolate the edges of the mark, splitting the inner cubic at its midpoint.
+function followProcess(study) {
+  const outer = [62, 1, 123, 1, 184, 1, 262, 1, 346, 45, 303, 158];
+  const inner = [2.5, 77.5, 66.5, 95.5, 135.875, 105, 205.25, 114.5, 280, 115.5, 303, 158];
+  const curves = [];
+  for (let i = 1; i < 23; i++) {
+    const t = (1 - Math.cos(Math.PI * i / 23)) / 2;
+    const points = outer.map((n, j) => (n + (inner[j] - n) * t).toFixed(2));
+    curves.push('M1 1C' + points.join(' '));
+  }
+  study.querySelector('#strands').setAttribute('d', curves.join(''));
+
+  // On phones the mark scrolls away with the title, so draw it earlier.
+  const steps = study.closest('.process').querySelector('ol');
+  const narrow = matchMedia('(max-width: 760px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let visible = false;
+  const ramp = n => Math.min(1, Math.max(0, n));
+
+  function drawStudy() {
+    frame = 0;
+    const box = steps.getBoundingClientRect();
+    const progress = narrow.matches
+      ? (.94 * innerHeight - box.top) / (.56 * innerHeight)
+      : (.62 * innerHeight - box.top) / box.height;
+    const t = reduce.matches ? 1 : ramp(progress);
+    study.style.setProperty('--draw', (.84 * (1 - ramp(t / .72))).toFixed(3));
+    study.style.setProperty('--detail', (.08 + .92 * ramp((t - .2) / .68)).toFixed(3));
+    study.style.setProperty('--handles', ramp((.84 - t) * 3).toFixed(3));
+  }
+
+  function update() {
+    if (visible && !frame) frame = requestAnimationFrame(drawStudy);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }, { rootMargin: '160px' }).observe(study);
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  reduce.addEventListener('change', update);
 }
+followProcess(document.querySelector('.study'));
 
 // Preserve the original spacing and reading order while lighting up the sentence.
 const statement = document.querySelector('.statement');

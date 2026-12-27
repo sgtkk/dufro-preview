@@ -672,22 +672,14 @@ summary::-webkit-details-marker { display: none; }
 .description a { color: var(--orchid); justify-self: end; padding-top: 0; white-space: nowrap; }
 .services { padding-bottom: 0; }
 
-.process { view-timeline-name: --process; }
-.process-art { align-self: start; position: sticky; top: max(96px, 10vh); }
+.process-art { align-self: start; position: sticky; top: max(124px, 15vh); }
 .process h2 { font-size: clamp(2.4rem, 4.55vw, 5.4rem); max-width: 7em; }
-.study { display: block; width: min(80%, 46vh); margin-top: 2rem; overflow: visible; }
-.study use { transform-origin: 303px 158px; transform: rotate(var(--angle, 0deg)); }
+.study { display: block; width: min(78%, 43vh); margin-top: clamp(28px, 5vh, 64px); }
+.study .trace { stroke-dasharray: 1; stroke-dashoffset: var(--draw, 0); }
+.study .threads { opacity: var(--detail, 1); }
+.study .guides { opacity: var(--handles, 0); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .study use {
-      animation: fan linear both;
-      animation-timeline: --process;
-      animation-range: entry 25% exit 75%;
-    }
-    @keyframes fan {
-      from { transform: rotate(calc(-1 * var(--angle, 0deg))); }
-      to { transform: rotate(var(--angle, 0deg)); }
-    }
     .work h2, .services h2, .contact-heading h2 {
       animation: title-in var(--ease) both;
       animation-timeline: view();
@@ -1051,9 +1043,11 @@ footer :focus-visible { outline-color: var(--ink); }
   .description { display: flex; flex-direction: column; gap: 12px; padding-bottom: 1.6em; }
   .description p { max-width: 100%; }
   .description a { margin-top: .25em; }
-  .process-art { position: static; }
-  .study { display: none; }
-  .process h2 { max-width: none; }
+  .process-art { position: static; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .study { flex: none; width: clamp(44px, 14vw, 72px); margin: 0; }
+  .study .trace { stroke-width: 8px; fill: url("#silk"); fill-opacity: var(--detail, 1); }
+  .study .threads, .study .guides { display: none; }
+  .process h2 { max-width: none; font-size: min(9.4vw, 3.7rem); }
   .process li + li { padding-top: 1.6em; margin-top: 1.6em; }
   .process li { padding-left: 12%; }
   .contact h2 { font-size: 9.6vw; }
@@ -1086,6 +1080,20 @@ footer :focus-visible { outline-color: var(--ink); }
 }
 @media (max-width: 760px), (pointer: coarse) {
   html { overscroll-behavior-y: none; background: linear-gradient(var(--night) 50%, var(--lilac) 100%); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      footer { view-timeline-name: --footer; }
+      .signature:not(:has(canvas)) {
+        animation: settle linear both;
+        animation-timeline: --footer;
+        animation-range: entry 62% entry 100%;
+      }
+      @keyframes settle {
+        from { transform: perspective(650px) rotateX(42deg); }
+        to { transform: perspective(650px) rotateX(0deg); }
+      }
+    }
+  }
   @supports (mask-image: url("./dufro.svg")) or (-webkit-mask-image: url("./dufro.svg")) {
     .signature:not(.has-model) {
       -webkit-mask: url("./dufro.svg") center / contain no-repeat;

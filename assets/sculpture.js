@@ -37,7 +37,7 @@ in vec3 model;
 uniform vec2 light;
 uniform float lens;
 uniform bool metal;
-uniform bool fixedPose;
+uniform bool touchMetal;
 out vec4 color;
 
 const vec3 lilac = vec3(.79, .39, 1.);
@@ -108,8 +108,8 @@ vec3 titanium(vec3 eye, vec3 n, float edge) {
   vec3 face = ink + .14 * silver * strip(ribbon - .28, .09, .12);
   face += .22 * lilac * strip(ribbon - .06, .08, .1);
   face += .17 * silver * strip(x + .52 - .33 * model.y, .025, .09);
-  if (fixedPose) {
-    // A soft, diagonal strip light travels over the face without turning the mesh.
+  if (touchMetal) {
+    // A soft, diagonal strip light travels over the face as it settles.
     float band = model.x - .58 * model.y - .60 * light.x;
     face += .29 * silver * strip(band + .39, .055, .15)
           + .14 * lilac * strip(band - .46, .12, .19)
@@ -154,7 +154,7 @@ function createProgram() {
   }
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
-  return Object.fromEntries(['angles', 'light', 'scale', 'lens', 'metal', 'fixedPose'].map(name =>
+  return Object.fromEntries(['angles', 'light', 'scale', 'lens', 'metal', 'touchMetal'].map(name =>
     [name, gl.getUniformLocation(program, name)]));
 }
 
@@ -192,6 +192,7 @@ function start() {
   let aimX = 0;
   let aimY = 0;
   let scroll = 0;
+  let reveal = 0;
 
   async function prepare(scene) {
     try {
@@ -229,8 +230,15 @@ function start() {
 
   function scrollPosition() {
     if (!active) return;
-    if (active.metal && phone.matches) return;
     const box = active.host.getBoundingClientRect();
+    if (active.metal && phone.matches) {
+      // Use the actual space left below the wordmark. Rubber-banding past
+      // the footer and a changing address bar must never reverse its tilt.
+      const bottom = active.section.getBoundingClientRect().bottom;
+      const remaining = bottom - document.documentElement.clientHeight;
+      scroll = remaining < 1 ? 0 : Math.min(1, remaining / Math.max(1, box.height));
+      return;
+    }
     const progress = active.metal
       ? (box.top + box.height * .5 - innerHeight * .74) / (innerHeight * .45)
       : -active.section.getBoundingClientRect().top / (active.section.offsetHeight * .76);
@@ -250,11 +258,13 @@ function start() {
     active.host.append(canvas);
     if (active.metal) canvas.style.transform = '';
     resize();
+    reveal = scroll;
   }
 
   function draw(time) {
     frame = 0;
-    const dt = Math.min((time - lastTime) * .001, .05);
+    const elapsed = (time - lastTime) * .001;
+    const dt = Math.min(elapsed, .05);
     lastTime = time;
     const still = reduced.matches;
     if (!still) clock += dt;
@@ -265,15 +275,17 @@ function start() {
     y = still ? 0 : y + (aimY - y) * damping;
     const drift = Math.sin(phase * .72);
     const { metal, mesh, host } = active;
-    const fixedPose = metal && phone.matches;
-    gl.uniform1i(uniforms.fixedPose, Number(fixedPose));
+    const touchMetal = metal && phone.matches;
+    if (touchMetal) {
+      reveal = still ? 0 : reveal + (progress - reveal) * (1 - Math.exp(-11 * elapsed));
+    }
+    gl.uniform1i(uniforms.touchMetal, Number(touchMetal));
     const zoom = metal ? .97 : .66 - .12 * progress ** 2;
     gl.uniform2f(uniforms.scale, zoom, zoom * canvas.width / canvas.height);
     gl.uniform1i(uniforms.metal, Number(metal));
     gl.uniform1f(uniforms.lens, metal ? 9 : 8);
     if (metal) {
-      // Keep the wordmark face-on during touch scrolling and toolbar changes.
-      const tilt = fixedPose ? -.13 : -.25 + y * .14 - progress * .65;
+      const tilt = touchMetal ? -.13 - .64 * reveal : -.25 + y * .14 - progress * .65;
       gl.uniform3f(uniforms.angles, tilt, .065 * x, 0);
     } else {
       const turn = progress * (1.45 - .45 * progress);
@@ -283,8 +295,8 @@ function start() {
         .20 + drift * .036 - turn * .76);
       canvas.style.transform = 'translate3d(' + (progress * 13) + '%, ' + (-progress * 38) + '%, 0)';
     }
-    if (fixedPose) {
-      gl.uniform2f(uniforms.light, .42 * Math.sin(phase * .58), .14 + .075 * drift);
+    if (touchMetal) {
+      gl.uniform2f(uniforms.light, .42 * Math.sin(phase * .58) - .82 * reveal, .14 + .075 * drift);
     } else {
       gl.uniform2f(uniforms.light, x * .33 + .15 * drift, .26 * y + .09 * Math.sin(phase * .93));
     }
@@ -330,6 +342,7 @@ function start() {
 
   new ResizeObserver(resize).observe(canvas);
   window.addEventListener('scroll', scrollPosition, { passive: true });
+  window.addEventListener('resize', scrollPosition, { passive: true });
   reduced.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   canvas.addEventListener('webglcontextlost', event => {
