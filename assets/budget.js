@@ -106,11 +106,16 @@ function choose(index) {
 }
 
 trigger.addEventListener('click', () => list.hidden ? openList() : closeList());
-trigger.addEventListener('blur', closeList);
 list.addEventListener('mousedown', event => event.preventDefault());
-document.addEventListener('click', event => {
+
+// Touch browsers can move focus before firing click. Close only on actual
+// interaction outside the picker so tapping the trigger always toggles it.
+function dismissOutside(event) {
   if (!list.hidden && !field.contains(event.target)) closeList();
-});
+}
+document.addEventListener('pointerdown', dismissOutside);
+document.addEventListener('click', dismissOutside);
+document.addEventListener('focusin', dismissOutside);
 window.addEventListener('resize', () => {
   if (!list.hidden) placeList();
 });
