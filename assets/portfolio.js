@@ -3,8 +3,7 @@ const menu = header.querySelector('.menu');
 const navigation = header.querySelector('nav');
 const form = document.querySelector('#application');
 const feedback = form.querySelector('.feedback');
-
-
+const submit = form.querySelector('[type="submit"]');
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
@@ -73,6 +72,7 @@ for (const service of document.querySelectorAll('.service-list details')) {
   service.querySelector('a').addEventListener('click', () => {
     types.value = name;
     showEstimate();
+    updateSubmit();
     notify('');
   });
 }
@@ -96,8 +96,23 @@ function showLength() {
   }
 }
 
-showEstimate();
-showLength();
+const limitedFields = [...form.querySelectorAll('[required][minlength]')];
+function updateSubmit() {
+  const complete = form.matches(':valid') &&
+    limitedFields.every(field => field.value.trim().length >= field.minLength);
+  submit.disabled = form.hasAttribute('aria-busy') || !complete;
+}
+
+function refreshForm() {
+  showEstimate();
+  showLength();
+  updateSubmit();
+}
+
+refreshForm();
+window.addEventListener('pageshow', refreshForm);
+form.addEventListener('reset', () => queueMicrotask(refreshForm));
+form.addEventListener('change', updateSubmit);
 
 function notify(message, error = false) {
   feedback.classList.toggle('error', error);
@@ -123,6 +138,7 @@ form.addEventListener('input', event => {
   event.target.setCustomValidity('');
   if (event.target.name === 'projectType') showEstimate();
   if (event.target === description) showLength();
+  updateSubmit();
   notify('');
 });
 

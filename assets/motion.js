@@ -114,7 +114,10 @@ function mountPass(stage) {
   }
 
   window.addEventListener('blur', () => release(false));
-  window.addEventListener('resize', () => release(false), {passive: true});
+  // Mobile toolbars can resize the viewport during a gesture.
+  window.addEventListener('resize', () => {
+    if (drag && drag.width !== document.documentElement.clientWidth) release(false);
+  }, {passive: true});
   motionPreference.addEventListener('change', () => {
     release(false);
     rest();
@@ -142,6 +145,7 @@ function mountPass(stage) {
     suppressClick = false;
     drag = {
       id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      touch: event.pointerType === 'touch', width: document.documentElement.clientWidth,
       x, y, scrollY: window.scrollY, time: event.timeStamp,
       minY: Math.min(event.clientY, Math.max(bounds.top, topBar.getBoundingClientRect().bottom)),
       maxY: Math.max(event.clientY, Math.min(bounds.bottom, window.innerHeight)),
@@ -151,9 +155,11 @@ function mountPass(stage) {
 
   card.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
-    const nextX = drag.x + clamp(event.clientX, 0, document.documentElement.clientWidth) - drag.startX;
+    const nextX = drag.x + clamp(event.clientX, 0, drag.width) - drag.startX;
     const shiftY = clamp(event.clientY, drag.minY, drag.maxY) - drag.startY;
-    const nextY = clamp(drag.y + shiftY * .42, -length * .5, length * .65);
+    const nextY = drag.touch
+      ? clamp(drag.y + shiftY, -length * .65, length)
+      : clamp(drag.y + shiftY * .42, -length * .5, length * .65);
     const dt = Math.max(.008, (event.timeStamp - drag.time) / 1000);
     velocityX = clamp((nextX - x) / dt, -800, 800);
     velocityY = clamp((nextY - y) / dt, -240, 240);
@@ -167,10 +173,14 @@ function mountPass(stage) {
     paint();
   });
 
-  card.addEventListener('lostpointercapture', event => {
+  card.addEventListener('pointerup', event => {
     if (drag?.id === event.pointerId) release(event.timeStamp - drag.time < 90);
   });
-  card.addEventListener('pointercancel', () => release(false));
+  function cancelDrag(event) {
+    if (drag?.id === event.pointerId) release(false);
+  }
+  card.addEventListener('lostpointercapture', cancelDrag);
+  card.addEventListener('pointercancel', cancelDrag);
   card.addEventListener('click', event => {
     if (motionPreference.matches || (event.detail && suppressClick)) return;
     velocityX = (x > 0 ? -3.1 : 3.1) * length;

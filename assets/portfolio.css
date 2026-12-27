@@ -132,7 +132,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
   transition: scale .32s var(--ease);
 }
 
-.menu { display: none; }
+.menu, .menu-arrow, .social-mark { display: none; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -147,7 +147,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
   transition: background .25s, transform .2s var(--ease);
 }
 
-.button:active { transform: scale(.97); }
+.button:active:not(:disabled) { transform: scale(.97); }
 .button:disabled { color: var(--midnight); background: var(--pale); cursor: progress; }
 .header-contact { padding: .92em 1.32em; gap: .85em; }
 /* Кнопка живёт в навигации; на десктопе она прижата к правому краю шапки. */
@@ -572,7 +572,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   border-radius: 6cqw;
   transform-origin: center top;
   cursor: grab;
-  touch-action: pan-y pinch-zoom;
+  touch-action: none;
   text-align: left;
   -webkit-touch-callout: none;
 }
@@ -839,12 +839,72 @@ form :is(input:not([type="radio"]), select, textarea):focus {
 .existing[open] summary::before { rotate: 45deg; }
 .existing span { font-weight: 400; }
 .send { display: flex; align-items: center; gap: 1.4em; }
-.send .button { flex-shrink: 0; color: var(--night); background: var(--ink); padding: 1.12em 1.65em; }
-.send .button:disabled { background: var(--body-ink); color: var(--paper); }
+/* Shiny Button by Designali, adapted to the Dufro form and touch states.
+   https://21st.dev/@designali-in/components/shiny-button */
+@property --shine-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.send .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 1.12em 1.65em;
+  color: var(--night);
+  background: var(--white);
+  transition: box-shadow .45s, color .25s, background-color .25s, transform .2s var(--ease);
+}
+.send .button:disabled { opacity: 1; cursor: not-allowed; }
+form[aria-busy] .send .button { cursor: progress; }
+.send .button:enabled {
+  --shine-angle: 48deg;
+  color: var(--white);
+  background-color: #493551;
+  box-shadow: 0 4px 24px -8px #cc6aef6b;
+  animation: orbit-light 3.2s linear infinite;
+}
+.send .button:enabled::before, .send .button:enabled::after,
+.send .button:enabled span::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+}
+/* The outer light and the pinpoints follow the same angle. */
+.send .button:enabled::before {
+  inset: 0;
+  z-index: -3;
+  background: conic-gradient(from var(--shine-angle), transparent, var(--lilac) 6%,
+    white 11%, var(--orchid) 16%, transparent 23%, transparent 51%, #a67aff73 62%, transparent 75%);
+}
+.send .button:enabled::after {
+  inset: 1.5px;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse closest-side, #0b080e 12%, #0b080eaa 58%, transparent 104%),
+    conic-gradient(from var(--shine-angle), #190e24, #a342cc 9%, #311b42 18%, #0b080f 30%,
+      #0b080f 44%, #492670 62%, #0b080f 79%, #190e24);
+  box-shadow: inset 0 0 12px 1px #070509a1;
+}
+.send .button:enabled span::before {
+  inset: 4px;
+  border-radius: 100px;
+  background: radial-gradient(circle, #fff9 0 .65px, transparent .9px) 0 0 / 4px 4px;
+  -webkit-mask-image: conic-gradient(from var(--shine-angle), transparent, black 11%, transparent 23%);
+  mask-image: conic-gradient(from var(--shine-angle), transparent, black 11%, transparent 23%);
+  opacity: .48;
+  transition: opacity .3s;
+}
+@keyframes orbit-light { to { --shine-angle: 408deg; } }
 .send .feedback { font-size: .95em; color: var(--violet); }
 .send .feedback.error { color: var(--error); }
 
 footer {
+  overflow: hidden;
+  overflow: clip;
   color-scheme: light;
   position: relative;
   background:
@@ -866,13 +926,14 @@ footer :focus-visible { outline-color: var(--ink); }
   .button:hover { background: var(--pale); }
   .navigation a:hover::after { scale: 1 1; }
   .scroll-link:hover .circle { color: var(--ink); border-color: var(--white); background: var(--white); }
-  .button:hover .icon, .social a:hover .icon, .description a:hover .icon { translate: 2px -2px; }
+  .button:hover:not(:disabled) .icon, .social a:hover .icon, .description a:hover .icon { translate: 2px -2px; }
   .back:hover .icon { translate: 0 -3px; }
   .service-list summary:hover { color: var(--orchid); }
   .existing summary:hover { color: var(--violet); }
   .channel:hover .icon { translate: 3px -3px; }
   .choices label:hover span { border-color: var(--ink); }
-  .send .button:hover:not(:disabled) { background: var(--violet); }
+  .send .button:hover:enabled { box-shadow: 0 4px 34px -7px #cc6aefaf; }
+  .send .button:hover:enabled span::before { opacity: .68; }
 }
 
 @media (max-width: 1020px) {
@@ -913,26 +974,36 @@ footer :focus-visible { outline-color: var(--ink); }
   .navigation {
     display: none;
     position: absolute;
-    top: 100%;
-    margin-inline: calc(-1 * var(--gutter));
-    width: calc(100% + var(--gutter) * 2);
-    background: var(--night);
-    padding: 24px var(--gutter) 32px;
-    border-bottom: 1px solid var(--line);
+    inset: calc(100% + 2px) -11px auto;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgb(18 14 23 / 91%);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    border-radius: 22px;
+    box-shadow: 0 16px 38px #0004;
+    padding: 12px;
   }
-  .navigation.open { display: grid; gap: 0; }
+  .navigation.open { display: grid; gap: 3px; animation: open-nav .23s var(--ease); }
+  @keyframes open-nav { from { opacity: 0; transform: translateY(-6px); } }
   .navigation a:not(.header-contact) {
-    padding: 12px 0;
-    font-size: 1.7rem;
-    letter-spacing: -.045em;
-    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: clamp(1.4rem, 6vw, 1.7rem);
+    letter-spacing: -.04em;
   }
-  .navigation a:not(.header-contact):has(+ .header-contact) { border-bottom: 0; }
+  .navigation a:not(.header-contact)::after { content: none; }
+  .navigation a:not(.header-contact):is(:active, :focus-visible) { background: #e1acf91a; }
+  .navigation .menu-arrow { display: block; width: 21px; height: 21px; color: var(--fog); }
   .navigation .header-contact {
     width: 100%;
-    margin-top: 24px;
-    font-size: 1.1rem;
-    padding: 14px 18px;
+    margin-top: 12px;
+    font-size: 1.05rem;
+    padding: 16px 18px;
   }
   .hero-content {
     height: auto;
@@ -989,8 +1060,40 @@ footer :focus-visible { outline-color: var(--ink); }
   .choices span { font-size: .92em; padding-inline: 1em; }
   .existing summary { font-size: .92em; }
   .send { align-items: flex-start; flex-direction: column; }
-  .foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
-  .foot-links .social { order: -1; width: 100%; font-size: 1.4rem; }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 14px; font-size: .92rem; }
+  .foot-links .social {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    order: -1;
+    gap: 10px;
+    width: 100%;
+  }
+  .foot-links .social a {
+    justify-content: center;
+    gap: .52em;
+    min-height: 52px;
+    border-radius: 30px;
+    font-size: clamp(.94rem, 4.2vw, 1.1rem);
+    background: #f3eaf9;
+    box-shadow: inset 0 1px 0 #fff8;
+    transition: transform .2s var(--ease), background .2s;
+  }
+  .foot-links .social a:active { transform: scale(.97); background: var(--pale); }
+  .foot-links .social .icon { display: none; }
+  .social-mark { display: block; width: 1.28em; height: 1.28em; fill: currentColor; }
+  footer { padding-bottom: max(var(--gutter), env(safe-area-inset-bottom)); }
+  .signature { margin-top: 24px; }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  html { overscroll-behavior-y: none; background: linear-gradient(var(--night) 50%, var(--lilac) 100%); }
+  @supports (mask-image: url("./dufro.svg")) or (-webkit-mask-image: url("./dufro.svg")) {
+    .signature:not(.has-model) {
+      -webkit-mask: url("./dufro.svg") center / contain no-repeat;
+      mask: url("./dufro.svg") center / contain no-repeat;
+      background: linear-gradient(115deg, #100c19 10%, #5e3b70 24%, #20172c 41%, #100c19 63%, #513367 82%, #160d1f);
+    }
+    .signature:not(.has-model) img { opacity: 0; }
+  }
 }
 
 @media (max-width: 560px) {

@@ -11,7 +11,7 @@
     <link rel="preload" href="./fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/lenis/lenis.css">
-    <link rel="stylesheet" href="./assets/portfolio.css?v=gallery3">
+    <link rel="stylesheet" href="./assets/portfolio.css?v=touch1">
     <script defer fetchpriority="high" src="./assets/showcase.js?v=gallery4"></script>
     <script>
       // A fast tap can beat the deferred viewer on a slow connection.
@@ -30,9 +30,9 @@
     <link rel="preload" href="./assets/covers/plymo-cats.webp" as="image">
     <link rel="preload" href="./assets/covers/forma.webp" as="image">
     <script defer src="./assets/lenis/lenis.min.js"></script>
-    <script defer src="./assets/motion.js?v=gallery4"></script>
-    <script defer src="./assets/portfolio.js?v=gallery3"></script>
-    <script type="module" src="./assets/sculpture.js"></script>
+    <script defer src="./assets/motion.js?v=touch1"></script>
+    <script defer src="./assets/portfolio.js?v=touch1"></script>
+    <script type="module" src="./assets/sculpture.js?v=touch1"></script>
   </head>
   <body id="top">
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -50,10 +50,10 @@
         <img src="./assets/dufro.svg" width="464" height="98" alt="Dufro">
       </a>
       <nav class="navigation" id="navigation" aria-label="Основная навигация">
-        <a href="#work">Работы</a>
-        <a href="#about">Обо мне</a>
-        <a href="#services">Услуги</a>
-        <a href="#process">Процесс</a>
+        <a href="#work">Работы<svg class="icon menu-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#about">Обо мне<svg class="icon menu-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#services">Услуги<svg class="icon menu-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#process">Процесс<svg class="icon menu-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button header-contact" href="#contact">
           Обсудить проект<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
         </a>
@@ -188,7 +188,7 @@
               <div class="ring"></div>
             </div>
           </div>
-          <button type="button" class="pass" aria-label="Раскачать бейдж Dufro">
+          <button type="button" class="pass" data-lenis-prevent-touch aria-label="Раскачать бейдж Dufro">
             <span class="fastener"></span>
             <span class="laminate">
               <img src="./assets/dufro.svg" alt="" width="464" height="98" draggable="false">
@@ -323,7 +323,7 @@
               </label>
             </details>
             <div class="wide send">
-              <button type="submit" class="button">
+              <button type="submit" class="button" disabled>
                 <span>Отправить заявку</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </button>
               <p class="feedback" role="status"></p>
@@ -339,10 +339,14 @@
           <span>© Dufro <span id="year">2026</span></span>
           <div class="social">
             <a href="https://t.me/+Y3y6ojEUsItmNmNi" target="_blank" rel="noopener">
-              Telegram<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              <svg class="social-mark" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.9 3.3c.8-.3 1.4.1 1.2 1.3l-3.3 15.6c-.2 1.1-.8 1.3-1.7.8l-5.3-4-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.8c.4-.4-.1-.6-.6-.3L6.7 13.1l-5.2-1.6c-1.1-.4-1.1-1 .3-1.6Z"/>
+              </svg>Telegram<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
             </a>
             <a href="https://www.behance.net/c1eb0b77" target="_blank" rel="noopener">
-              Behance<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              <svg class="social-mark" viewBox="0 0 26 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M0 5h7q5 0 5 3.8 0 2.1-2.1 3 2.8.8 2.8 3.7Q12.7 20 7 20H0Zm3.3 2.6v3.3h3.4q2 0 2-1.7 0-1.6-2.2-1.6Zm0 5.6v4.2h3.5q2.5 0 2.5-2.1 0-2.1-2.4-2.1ZM16 5h7v2h-7Zm9.4 10.3h-8.2q.1 2.7 2.9 2.7 1.8 0 2.4-1.3h2.7q-1.1 3.6-5.2 3.6-5.9 0-5.9-5.9 0-5.8 5.8-5.8 5.7 0 5.5 6.7Zm-8.2-2h5.1q-.3-2.4-2.5-2.4-2.2 0-2.6 2.4Z"/>
+              </svg>Behance<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
             </a>
           </div>
           <a class="back" href="#top">Наверх<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>

@@ -37,6 +37,7 @@ in vec3 model;
 uniform vec2 light;
 uniform float lens;
 uniform bool metal;
+uniform bool fixedPose;
 out vec4 color;
 
 const vec3 lilac = vec3(.79, .39, 1.);
@@ -107,6 +108,13 @@ vec3 titanium(vec3 eye, vec3 n, float edge) {
   vec3 face = ink + .14 * silver * strip(ribbon - .28, .09, .12);
   face += .22 * lilac * strip(ribbon - .06, .08, .1);
   face += .17 * silver * strip(x + .52 - .33 * model.y, .025, .09);
+  if (fixedPose) {
+    // A soft, diagonal strip light travels over the face without turning the mesh.
+    float band = model.x - .58 * model.y - .60 * light.x;
+    face += .29 * silver * strip(band + .39, .055, .15)
+          + .14 * lilac * strip(band - .46, .12, .19)
+          + .16 * silver * strip(model.y - .17 + .045 * sin(6. * x), .025, .06);
+  }
   vec3 bevel = studio(ray) + .19 * silver + .16 * lilac * (1. - n.y);
   return mix(face, bevel, smoothstep(.005, .33, edge)) + white * .28 * pow(edge, 4.);
 }
@@ -146,7 +154,7 @@ function createProgram() {
   }
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
-  return Object.fromEntries(['angles', 'light', 'scale', 'lens', 'metal'].map(name =>
+  return Object.fromEntries(['angles', 'light', 'scale', 'lens', 'metal', 'fixedPose'].map(name =>
     [name, gl.getUniformLocation(program, name)]));
 }
 
@@ -173,6 +181,7 @@ function start() {
     { host: document.querySelector('.signature'), file: 'wordmark.mesh', metal: true },
   ];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width: 760px), (pointer: coarse)');
   let active;
   let uniforms;
   let frame;
@@ -220,6 +229,7 @@ function start() {
 
   function scrollPosition() {
     if (!active) return;
+    if (active.metal && phone.matches) return;
     const box = active.host.getBoundingClientRect();
     const progress = active.metal
       ? (box.top + box.height * .5 - innerHeight * .74) / (innerHeight * .45)
@@ -255,12 +265,16 @@ function start() {
     y = still ? 0 : y + (aimY - y) * damping;
     const drift = Math.sin(phase * .72);
     const { metal, mesh, host } = active;
+    const fixedPose = metal && phone.matches;
+    gl.uniform1i(uniforms.fixedPose, Number(fixedPose));
     const zoom = metal ? .97 : .66 - .12 * progress ** 2;
     gl.uniform2f(uniforms.scale, zoom, zoom * canvas.width / canvas.height);
     gl.uniform1i(uniforms.metal, Number(metal));
     gl.uniform1f(uniforms.lens, metal ? 9 : 8);
     if (metal) {
-      gl.uniform3f(uniforms.angles, -.25 + y * .14 - progress * .65, .065 * x, 0);
+      // Keep the wordmark face-on during touch scrolling and toolbar changes.
+      const tilt = fixedPose ? -.13 : -.25 + y * .14 - progress * .65;
+      gl.uniform3f(uniforms.angles, tilt, .065 * x, 0);
     } else {
       const turn = progress * (1.45 - .45 * progress);
       const retreat = 1 - turn;
@@ -269,7 +283,11 @@ function start() {
         .20 + drift * .036 - turn * .76);
       canvas.style.transform = 'translate3d(' + (progress * 13) + '%, ' + (-progress * 38) + '%, 0)';
     }
-    gl.uniform2f(uniforms.light, x * .33 + .15 * drift, .26 * y + .09 * Math.sin(phase * .93));
+    if (fixedPose) {
+      gl.uniform2f(uniforms.light, .42 * Math.sin(phase * .58), .14 + .075 * drift);
+    } else {
+      gl.uniform2f(uniforms.light, x * .33 + .15 * drift, .26 * y + .09 * Math.sin(phase * .93));
+    }
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.bindVertexArray(mesh.vao);
     gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
@@ -283,13 +301,13 @@ function start() {
       preload.unobserve(entry.target);
       prepare(scenes.find(scene => scene.host === entry.target));
     }
-  }, { rootMargin: '400px' });
+  }, { rootMargin: '850px' });
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
       scenes.find(scene => scene.host === entry.target).visible = entry.isIntersecting;
     }
     chooseScene();
-  });
+  }, { rootMargin: '0px 0px 120px' });
 
   for (const scene of scenes) {
     scene.section = scene.host.closest('section, footer');
