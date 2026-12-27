@@ -98,7 +98,7 @@ function mountPass(stage) {
     visible = entry.isIntersecting;
     previousY = window.scrollY;
     if (!visible || motionPreference.matches) return rest();
-    velocityX = (stage.getBoundingClientRect().top < 0 ? -1.35 : 1.35) * length;
+    velocityX = (stage.getBoundingClientRect().top < 0 ? -.88 : .88) * length;
     wake();
   }).observe(stage);
 
@@ -133,8 +133,8 @@ function mountPass(stage) {
       return;
     }
     if (!visible || motionPreference.matches) return;
-    velocityX = clamp(velocityX + delta * length * .006, -3.2 * length, 3.2 * length);
-    velocityY = clamp(velocityY + delta * .75, -1.8 * length, 1.8 * length);
+    velocityX = clamp(velocityX + delta * length * .0038, -2.05 * length, 2.05 * length);
+    velocityY = clamp(velocityY + delta * .48, -1.2 * length, 1.2 * length);
     wake();
   }, {passive: true});
 

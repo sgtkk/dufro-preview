@@ -44,9 +44,7 @@ function followProcess(study) {
   }
   study.querySelector('#strands').setAttribute('d', curves.join(''));
 
-  // On phones the mark scrolls away with the title, so draw it earlier.
   const steps = study.closest('.process').querySelector('ol');
-  const narrow = matchMedia('(max-width: 760px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let visible = false;
@@ -55,9 +53,7 @@ function followProcess(study) {
   function drawStudy() {
     frame = 0;
     const box = steps.getBoundingClientRect();
-    const progress = narrow.matches
-      ? (.94 * innerHeight - box.top) / (.56 * innerHeight)
-      : (.62 * innerHeight - box.top) / box.height;
+    const progress = (.62 * innerHeight - box.top) / box.height;
     const t = reduce.matches ? 1 : ramp(progress);
     study.style.setProperty('--draw', (.84 * (1 - ramp(t / .72))).toFixed(3));
     study.style.setProperty('--detail', (.08 + .92 * ramp((t - .2) / .68)).toFixed(3));
@@ -76,19 +72,6 @@ function followProcess(study) {
   reduce.addEventListener('change', update);
 }
 followProcess(document.querySelector('.study'));
-
-// Preserve the original spacing and reading order while lighting up the sentence.
-const statement = document.querySelector('.statement');
-const words = statement.textContent.split(' ');
-statement.replaceChildren();
-words.forEach((word, index) => {
-  const span = document.createElement('span');
-  const start = 10 + index / words.length * 28;
-  span.style.setProperty('--start', start + '%');
-  span.style.setProperty('--end', start + 8 + '%');
-  span.textContent = word;
-  statement.append(span, ' ');
-});
 
 const types = form.elements.projectType;
 const site = form.querySelector('.existing');
@@ -113,7 +96,9 @@ for (const service of document.querySelectorAll('.service-list details')) {
 function showEstimate() {
   for (const radio of types) radio.setCustomValidity('');
   estimate.textContent = offers.get(types.value) || (types.value ? 'Стоимость и сроки обсудим отдельно' : '');
-  if (types.value === 'Редизайн') site.open = true;
+  const redesign = types.value === 'Редизайн';
+  site.hidden = !redesign;
+  form.elements.currentSite.disabled = !redesign;
 }
 
 function showLength() {
@@ -156,7 +141,7 @@ const missing = {
   name: 'Укажите ваше имя.',
   contact: 'Оставьте почту или имя пользователя в Telegram.',
   projectType: 'Выберите тип проекта.',
-  budget: 'Выберите бюджет или вариант «Пока не определён».',
+  budget: 'Выберите бюджет или вариант «Не определён».',
   timeline: 'Укажите желаемые сроки.',
   description: 'Расскажите о задаче в нескольких словах.',
 };
