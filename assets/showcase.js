@@ -1,23 +1,15 @@
-// The grid only exposes one link per project. The frame becomes interactive in the dialog.
+// Show the first screen immediately. Mount just the selected interactive project.
 const viewer = document.querySelector('.viewer');
 const viewerTitle = viewer.querySelector('#viewer-title');
 const standalone = viewer.querySelector('.standalone');
-const closeProject = viewer.querySelector('.close-project');
+const stage = viewer.querySelector('.viewer-stage');
+const poster = stage.querySelector('.viewer-poster');
+const statusLine = stage.querySelector('.viewer-status');
 const staticView = matchMedia('(prefers-reduced-motion: reduce)');
 let currentProject;
 let transition;
 let closing = false;
-
-function moveFrame(frame, destination) {
-  const preview = destination !== viewer;
-  frame.inert = preview;
-  frame.tabIndex = preview ? -1 : 0;
-  if (preview) frame.setAttribute('aria-hidden', 'true');
-  else frame.removeAttribute('aria-hidden');
-  if (destination.moveBefore) destination.moveBefore(frame, null);
-  else destination.append(frame);
-  frame.contentDocument?.documentElement.toggleAttribute('data-mini', preview);
-}
+let noticeTimer;
 
 // Interpolate from the visible card to the top layer. The page itself never scrolls.
 function animateProject(back = false) {
@@ -42,14 +34,46 @@ function animateProject(back = false) {
   });
 }
 
-function expandProject(project) {
+
+function expandProject(cover, link) {
   if (currentProject) return;
-  currentProject = project;
-  viewerTitle.textContent = project.link.textContent.trim();
-  standalone.href = project.link.href;
-  scrollEngine?.stop();
-  moveFrame(project.frame, viewer);
+  const frame = document.createElement('iframe');
+  currentProject = {cover, link, frame};
+  viewerTitle.textContent = link.textContent.trim();
+  standalone.href = link.href;
+  const hero = cover.querySelector('img').src;
+  const mobile = matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+  // Keep the cached desktop cover visible until the portrait image is decoded.
+  if (mobile) stage.style.backgroundImage = 'url("' + hero + '")';
+  poster.fetchPriority = 'high';
+  poster.src = mobile ? hero.replace(/\.webp$/, '-mobile.webp') : hero;
+  frame.title = viewerTitle.textContent + ' — интерактивный прототип';
+  frame.inert = true;
+  statusLine.hidden = true;
+  noticeTimer = setTimeout(() => { statusLine.hidden = false; }, 650);
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (frame !== currentProject?.frame) return;
+    if (doc) {
+      doc.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
+        if (doc.querySelector('dialog[open], [role="dialog"], [aria-expanded="true"]')) return;
+        event.preventDefault();
+        collapseProject();
+      }, true);
+    }
+    requestAnimationFrame(() => {
+      if (frame !== currentProject?.frame) return;
+      clearTimeout(noticeTimer);
+      statusLine.hidden = true;
+      frame.inert = false;
+      stage.classList.add('ready');
+    });
+  });
+  if (typeof scrollEngine !== 'undefined') scrollEngine?.stop();
   viewer.showModal();
+  frame.src = link.href;
+  stage.append(frame);
   transition = animateProject();
 }
 
@@ -62,55 +86,66 @@ function collapseProject() {
   else transition.onfinish = () => viewer.close();
 }
 
-closeProject.addEventListener('click', collapseProject);
+
+viewer.querySelector('.back-project').addEventListener('click', collapseProject);
+viewer.querySelector('.close-project').addEventListener('click', collapseProject);
 viewer.addEventListener('cancel', event => {
   event.preventDefault();
   collapseProject();
 });
 viewer.addEventListener('close', () => {
+  clearTimeout(noticeTimer);
   transition?.cancel();
   transition = null;
-  const { frame, cover, link } = currentProject;
-  frame.contentDocument?.defaultView?.dispatchEvent(new Event('portfolio:collapse'));
-  moveFrame(frame, cover);
-  frame.contentDocument?.defaultView?.scrollTo({top: 0, behavior: 'instant'});
-  scrollEngine?.start();
+  const { frame, link } = currentProject;
+  frame.remove();
+  poster.removeAttribute('src');
+  stage.style.backgroundImage = '';
+  stage.classList.remove('ready');
+  if (typeof scrollEngine !== 'undefined') scrollEngine?.start();
   link.focus({ preventScroll: true });
   currentProject = null;
   closing = false;
 });
 
-function wirePreview(frame) {
-  const doc = frame.contentDocument;
-  if (!doc?.head || doc.URL === 'about:blank') return;
-  const sheet = doc.createElement('style');
-  sheet.textContent = 'html[data-mini] { scrollbar-width: none; }';
-  doc.head.append(sheet);
-  doc.documentElement.toggleAttribute('data-mini', !viewer.contains(frame));
-  doc.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || event.defaultPrevented || !viewer.contains(frame)) return;
-    if (doc.querySelector('dialog[open], [role="dialog"], [aria-expanded="true"]')) return;
-    event.preventDefault();
-    collapseProject();
-  }, true);
-}
-
-const resizeProjects = new ResizeObserver(entries => {
-  for (const {target, contentRect} of entries) {
-    target.style.setProperty('--project-scale', contentRect.width / 1280);
-  }
-});
+// Fetch portrait variants only for cards approaching the phone viewport.
+const portraitCovers = matchMedia('(max-width: 760px) and (orientation: portrait)').matches &&
+  !navigator.connection?.saveData && 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      portraitCovers.unobserve(target);
+      const hint = document.createElement('link');
+      hint.rel = 'preload';
+      hint.as = 'image';
+      hint.href = target.src.replace(/\.webp$/, '-mobile.webp');
+      document.head.append(hint);
+    }
+  }, {rootMargin: '140px'}) : null;
 
 for (const figure of document.querySelectorAll('.project')) {
   const cover = figure.querySelector('.cover');
   const link = figure.querySelector('.open-project');
-  const frame = cover.querySelector('iframe');
-  resizeProjects.observe(cover);
-  frame.addEventListener('load', () => wirePreview(frame));
-  if (frame.contentDocument?.readyState === 'complete') wirePreview(frame);
+  portraitCovers?.observe(cover.querySelector('img'));
+  // Warm the chosen document on intent without booting the app in the grid.
+  let intent;
+  let warmed = false;
+  function warm() {
+    if (warmed || navigator.connection?.saveData || currentProject) return;
+    warmed = true;
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = link.href;
+    document.head.append(hint);
+  }
+  figure.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') intent = setTimeout(warm, 120);
+  });
+  figure.addEventListener('pointerleave', () => clearTimeout(intent));
+  link.addEventListener('focus', warm);
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    expandProject({ cover, link, frame });
+    expandProject(cover, link);
   });
 }

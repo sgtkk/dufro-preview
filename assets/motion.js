@@ -7,6 +7,7 @@ function configureScroll() {
   scrollEngine = null;
   if (!motionPreference.matches && window.Lenis) {
     scrollEngine = new window.Lenis({ autoRaf: true, lerp: .09, smoothWheel: true, syncTouch: false });
+    if (document.querySelector('.viewer[open]')) scrollEngine.stop();
   }
 }
 configureScroll();

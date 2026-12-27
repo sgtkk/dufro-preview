@@ -11,11 +11,27 @@
     <link rel="preload" href="./fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/lenis/lenis.css">
-    <link rel="stylesheet" href="./assets/portfolio.css?v=gallery2">
+    <link rel="stylesheet" href="./assets/portfolio.css?v=gallery3">
+    <script defer fetchpriority="high" src="./assets/showcase.js?v=gallery4"></script>
+    <script>
+      // A fast tap can beat the deferred viewer on a slow connection.
+      function queueProject(event) {
+        const link = event.target.closest('.open-project');
+        if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        document.addEventListener('DOMContentLoaded', () => link.click(), { once: true });
+      }
+      document.addEventListener('click', queueProject);
+      document.addEventListener('DOMContentLoaded', () => document.removeEventListener('click', queueProject), { once: true });
+    </script>
+    <link rel="preload" href="./assets/dufro-crystal.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="./assets/covers/noema.webp" as="image">
+    <link rel="preload" href="./assets/covers/ashirovadoc.webp" as="image">
+    <link rel="preload" href="./assets/covers/plymo.webp" as="image">
+    <link rel="preload" href="./assets/covers/forma.webp" as="image">
     <script defer src="./assets/lenis/lenis.min.js"></script>
-    <script defer src="./assets/motion.js"></script>
-    <script defer src="./assets/portfolio.js?v=gallery2"></script>
-    <script defer src="./assets/showcase.js?v=gallery2"></script>
+    <script defer src="./assets/motion.js?v=gallery4"></script>
+    <script defer src="./assets/portfolio.js?v=gallery3"></script>
     <script type="module" src="./assets/sculpture.js"></script>
   </head>
   <body id="top">
@@ -85,7 +101,7 @@
         <div class="gallery">
           <figure class="project">
             <div class="cover">
-              <iframe inert tabindex="-1" aria-hidden="true" title="Noema — интерактивный прототип" loading="lazy" src="./showcase/noema/index.html" width="1280" height="800"></iframe>
+              <img class="project-hero" src="./assets/covers/noema.webp" width="1280" height="800" loading="eager" decoding="async" alt="">
               <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
@@ -93,25 +109,23 @@
                 <span>Noema</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
-              <span class="category">Лаборатория робототехники</span>
             </figcaption>
           </figure>
           <figure class="project">
             <div class="cover">
-              <iframe inert tabindex="-1" aria-hidden="true" title="Made in R&V — интерактивный прототип" loading="lazy" src="./showcase/made/index.html" width="1280" height="800"></iframe>
+              <img class="project-hero" src="./assets/covers/ashirovadoc.webp" width="1280" height="800" loading="eager" decoding="async" alt="">
               <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
-              <a class="open-project" aria-haspopup="dialog" href="./showcase/made/index.html" aria-label="Развернуть проект Made in R&V">
-                <span>Made in R&V</span>
+              <a class="open-project" aria-haspopup="dialog" href="./showcase/ashirovadoc/index.html" aria-label="Развернуть проект Аширова Ольга">
+                <span>Аширова Ольга</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
-              <span class="category">Мастерская мебели</span>
             </figcaption>
           </figure>
           <figure class="project">
             <div class="cover">
-              <iframe inert tabindex="-1" aria-hidden="true" title="Plymo — интерактивный прототип" loading="lazy" src="./showcase/plymo/index.html" width="1280" height="800"></iframe>
+              <img class="project-hero" src="./assets/covers/plymo.webp" width="1280" height="800" loading="eager" decoding="async" alt="">
               <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
@@ -119,12 +133,11 @@
                 <span>Plymo</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
-              <span class="category">Библиотека стикеров</span>
             </figcaption>
           </figure>
           <figure class="project">
             <div class="cover">
-              <iframe inert tabindex="-1" aria-hidden="true" title="Forma — интерактивный прототип" loading="lazy" src="./showcase/forma/index.html" width="1280" height="800"></iframe>
+              <img class="project-hero" src="./assets/covers/forma.webp" width="1280" height="800" loading="eager" decoding="async" alt="">
               <span class="expand-hint" aria-hidden="true">Развернуть<svg class="icon"><use href="#diagonal"/></svg></span>
             </div>
             <figcaption>
@@ -132,17 +145,28 @@
                 <span>Forma</span>
                 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
               </a>
-              <span class="category">Рабочее пространство с ИИ</span>
             </figcaption>
           </figure>
         </div>
         <dialog class="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
           <div class="viewer-bar">
-            <strong id="viewer-title"></strong>
-            <a class="standalone" target="_blank" rel="noopener">В новой вкладке<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-            <button type="button" class="close-project" aria-label="Закрыть проект" autofocus>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
+            <button type="button" class="back-project" autofocus>
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              <span>К работам</span>
             </button>
+            <strong id="viewer-title"></strong>
+            <div class="viewer-actions">
+              <a class="standalone" target="_blank" rel="noopener" aria-label="Открыть в новой вкладке">
+                <span>В новой вкладке</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
+              </a>
+              <button type="button" class="close-project" aria-label="Закрыть проект" title="Закрыть проект (Esc)">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="viewer-stage">
+            <img class="viewer-poster" alt="">
+            <div class="viewer-status" role="status">Загружаем проект…</div>
           </div>
         </dialog>
       </section>
