@@ -11,7 +11,7 @@
     <link rel="preload" href="./fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/lenis/lenis.css">
-    <link rel="stylesheet" href="./assets/portfolio.css?v=calm2">
+    <link rel="stylesheet" href="./assets/portfolio.css?v=budget1">
     <script defer fetchpriority="high" src="./assets/showcase.js?v=gallery4"></script>
     <script>
       // A fast tap can beat the deferred viewer on a slow connection.
@@ -32,6 +32,7 @@
     <script defer src="./assets/lenis/lenis.min.js"></script>
     <script defer src="./assets/motion.js?v=calm1"></script>
     <script defer src="./assets/portfolio.js?v=calm1"></script>
+    <script type="module" src="./assets/budget.js?v=1"></script>
     <script type="module" src="./assets/sculpture.js?v=process2"></script>
   </head>
   <body id="top">
@@ -328,8 +329,9 @@
             <label>Telegram или почта
               <input name="contact" autocomplete="email" placeholder="@user или email" minlength="5" maxlength="180" required>
             </label>
-            <label>Бюджет
-              <select name="budget" required>
+            <div class="budget-field">
+              <label for="budget" id="budget-label">Бюджет</label>
+              <select id="budget" name="budget" required>
                 <option value="" selected disabled>Выберите</option>
                 <option>До 30 000 ₽</option>
                 <option>30–50 тыс. ₽</option>
@@ -337,7 +339,7 @@
                 <option>Более 80 тыс. ₽</option>
                 <option>Не определён</option>
               </select>
-            </label>
+            </div>
             <label>Желаемые сроки
               <input name="timeline" placeholder="За месяц" minlength="2" maxlength="120" required>
             </label>

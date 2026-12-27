@@ -758,7 +758,7 @@ form {
 .choices input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 3px; }
 .estimate { display: block; min-height: 1.5em; color: var(--violet); font-variant-numeric: tabular-nums; }
 label { display: block; font-weight: 520; }
-form :is(input:not([type="radio"]), select, textarea) {
+form :is(input:not([type="radio"]), select, textarea, .budget-trigger) {
   display: block;
   width: 100%;
   margin-top: 8px;
@@ -772,17 +772,107 @@ form :is(input:not([type="radio"]), select, textarea) {
   caret-color: var(--violet);
   transition: border-color .2s, box-shadow .2s;
 }
-input:not([type="radio"]), select { height: 3.45em; }
+input:not([type="radio"]), select, .budget-trigger { height: 3.45em; }
 select { appearance: none; background: url(./chevron.svg) right 1em center / 16px no-repeat; }
-form select { padding-right: 2.5em; }
+form :is(select, .budget-trigger) { padding-right: 2.5em; }
 textarea { resize: vertical; min-height: 7em; }
 option { color: var(--ink); background: var(--field); }
 select:invalid, ::placeholder, .length, .existing span { opacity: 1; color: var(--field-hint); }
-form :is(input:not([type="radio"]), select, textarea):focus {
+form :is(input:not([type="radio"]), select, textarea, .budget-trigger):focus {
   outline: 0;
   border-color: var(--violet);
   box-shadow: 0 0 0 3px var(--outline);
 }
+
+.budget-field { position: relative; min-width: 0; }
+.budget-field [hidden] { display: none; }
+.budget-trigger {
+  position: relative;
+  text-align: left;
+}
+.budget-trigger::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 8px) 1em auto auto;
+  width: 16px;
+  height: 16px;
+  background: url(./chevron.svg) center / contain no-repeat;
+  transition: rotate .2s var(--ease);
+}
+.budget-trigger[aria-expanded="true"]::after { rotate: 180deg; }
+.budget-trigger > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.budget-trigger.placeholder { color: var(--field-hint); }
+form .budget-trigger[aria-expanded="true"] {
+  border-color: #bd84d8;
+  background-color: #1a1420;
+}
+form .budget-trigger:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.budget-options {
+  position: absolute;
+  z-index: 4;
+  inset: calc(100% + 8px) auto auto 0;
+  min-width: max(100%, 208px);
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--white);
+  font-size: 1rem;
+  border: 1px solid #e5b5ff28;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #edb7ff11, transparent 50%), rgb(18 14 23 / 93%);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 1px #f4d7ff12, 0 16px 38px #0007;
+  transform-origin: top;
+  animation: budget-in .2s var(--ease) both;
+}
+.budget-field.opens-up .budget-options {
+  inset-block: auto var(--budget-list-offset, 64px);
+  transform-origin: bottom;
+}
+.budget-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.budget-option[aria-selected="true"] {
+  background: #e1acf91a;
+  color: var(--orchid);
+}
+.budget-option[aria-selected="true"]::after {
+  content: "";
+  flex: 0 0 7px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  margin-inline-end: 4px;
+}
+.budget-trigger:focus-visible + .budget-options .active {
+  background: #e1acf930;
+  color: var(--white);
+}
+@media (hover: hover) {
+  .budget-option:hover {
+    background: #e1acf926;
+    color: var(--orchid);
+  }
+}
+@keyframes budget-in {
+  from { opacity: 0; scale: .985; }
+}
+
 .length { float: right; font-size: .88em; font-variant-numeric: tabular-nums; font-weight: 400; }
 .existing[hidden], .feedback:empty { display: none; }
 .existing span { font-weight: 400; }
@@ -1065,14 +1155,16 @@ footer :focus-visible { outline-color: var(--ink); }
 
   .estimate { min-height: 0; }
   .estimate:not(:empty) { margin-top: 8px; }
-  form :is(input:not([type="radio"]), select, textarea) {
+  form :is(input:not([type="radio"]), select, textarea, .budget-trigger) {
     margin-top: 6px;
     padding: 10px 12px;
     border-radius: 10px;
     line-height: 1.35;
   }
-  form :is(input:not([type="radio"]), select) { height: 48px; }
-  form select { padding-right: 30px; background-position: right 10px center; }
+  form :is(input:not([type="radio"]), select, .budget-trigger) { height: 48px; }
+  form :is(select, .budget-trigger) { padding-right: 30px; }
+  form select { background-position: right 10px center; }
+  .budget-trigger::after { right: 10px; }
   form textarea { height: 92px; min-height: 92px; }
   .send { gap: 10px; margin-top: 3px; }
   .send button { width: 100%; min-height: 52px; font-size: 1rem; }
